@@ -1,0 +1,39 @@
+name: Build Unified Search Index
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'advertisers.json'
+      - 'ranking.js'
+      - 'crawler.js'
+  schedule:
+    # Runs every 3 hours to sync fresh Supabase trips
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl-and-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Search Crawler
+        run: node crawler.js
+
+      - name: Commit updated search-index.json
+        run: |
+          git config user.name "IntercityPrices Search Bot"
+          git config user.email "bot@intercityprices.com.ng"
+          git add search-index.json
+          git diff --staged --quiet || git commit -m "chore(search): update unified search-index.json"
+          git push
