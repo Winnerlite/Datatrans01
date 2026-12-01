@@ -19,7 +19,7 @@
 
    <script async src="https://ss.mrmnd.com/static/dad33d82-e17c-4d03-8479-71468d9c36c6.js"></script>
 
-    <!--clarity 
+    <!--clarity -->
    <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -27,7 +27,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wd1uwi6qao");
 </script>
-  -->
 
 
 
@@ -993,7 +992,7 @@ body * {
            UNIFIED SEARCH ENGINE (search-index.json) & LIVE TICKER
         ========================================================= */
         const SEARCH_INDEX_URL = "https://raw.githubusercontent.com/Winnerlite/Datatrans01/refs/heads/main/search-index.json";
-        const CACHE_KEY = "icp_search_index_v1";
+        const CACHE_KEY = "icp_search_index_v2";
         const CACHE_TTL_MS = 10 * 60 * 1000;
 
       let SEARCH_RANKING = { queryBoosts: {}, cityAliases: {} };
@@ -1147,10 +1146,10 @@ body * {
             let to = "";
 
             const routeMatch = q.match(/^(.+?)\s*(?:->|→|–|—|-|\bto\b)\s*(.+)$/i);
-            if (routeMatch) {
-                from = SEARCH_RANKING.normalizeCity(routeMatch[1]);
-                to = SEARCH_RANKING.normalizeCity(routeMatch[2]);
-            } else {
+          if (routeMatch) {
+    from = normalizeCity(routeMatch[1]);
+    to = normalizeCity(routeMatch[2]);
+} else {
                 for (const [canonical, variants] of Object.entries(SEARCH_RANKING.cityAliases)) {
                     if (canonical.toLowerCase() === qLower || variants.includes(qLower)) {
                         from = canonical;
