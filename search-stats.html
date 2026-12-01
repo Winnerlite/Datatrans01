@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Live Search Keywords | IntercityPrices</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vyra: { 400: '#43e5a0', 500: '#1acd81', 600: '#0fa968' }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-300 font-sans antialiased min-h-screen p-4 sm:p-8">
+
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+      <div>
+        <h1 class="text-2xl font-bold text-white">Live Search Keywords</h1>
+        <p class="text-xs text-slate-500 mt-1">Real-time search queries from IntercityPrices.com.ng</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="loadKeywordStats()" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-vyra-400 transition-colors">
+          Refresh Now
+        </button>
+        <a href="/" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-400 hover:text-white transition-colors">
+          &larr; Home
+        </a>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-500">Total Searches</div>
+        <div id="statTotal" class="text-xl sm:text-2xl font-bold text-white mt-1">--</div>
+      </div>
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-500">Unique Keywords</div>
+        <div id="statUnique" class="text-xl sm:text-2xl font-bold text-vyra-400 mt-1">--</div>
+      </div>
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
+        <div class="text-xs text-slate-500">0-Result Gaps</div>
+        <div id="statZero" class="text-xl sm:text-2xl font-bold text-amber-400 mt-1">--</div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex items-center gap-2 mb-4">
+      <button id="tabTop" onclick="setTab('top')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-vyra-400 border border-vyra-500/40">
+        Top Keywords
+      </button>
+      <button id="tabZero" onclick="setTab('zero')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200">
+        0-Result Searches (Missing Routes)
+      </button>
+      <button id="tabRecent" onclick="setTab('recent')" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200">
+        Recent Live Feed
+      </button>
+    </div>
+
+    <!-- Table Container -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-xl overflow-hidden">
+      <div id="tableBody" class="divide-y divide-slate-800/80 text-sm">
+        <div class="p-8 text-center text-slate-500 text-xs">Loading search logs from Supabase...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://squbdamovqaglvakktue.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_G1NySX2e4weo3SuKS57a-g_4aEjHddj";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let rawLogs = [];
+    let activeTab = "top";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadKeywordStats() {
+      const body = document.getElementById("tableBody");
+      body.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">Fetching latest searches...</div>`;
+
+      const { data, error } = await supabaseClient
+        .from("search_logs")
+        .select("query, results_count, created_at")
+        .order("created_at", { ascending: false })
+        .limit(1000);
+
+      if (error) {
+        body.innerHTML = `<div class="p-6 text-center text-red-400 text-xs">Error: ${escapeHtml(error.message)}</div>`;
+        return;
+      }
+
+      rawLogs = data || [];
+      renderStats();
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      ["Top", "Zero", "Recent"].forEach(name => {
+        const el = document.getElementById("tab" + name);
+        const isCurrent = name.toLowerCase() === tab;
+        el.className = isCurrent
+          ? "px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-vyra-400 border border-vyra-500/40"
+          : "px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200";
+      });
+      renderStats();
+    }
+
+    function renderStats() {
+      const body = document.getElementById("tableBody");
+
+      // Aggregate counts per keyword
+      const map = new Map();
+      let zeroSearches = 0;
+
+      for (const row of rawLogs) {
+        const key = (row.query || "").trim().toLowerCase();
+        if (!key) continue;
+        if (row.results_count === 0) zeroSearches++;
+
+        if (!map.has(key)) {
+          map.set(key, {
+            query: key,
+            count: 0,
+            lastResults: row.results_count,
+            lastSeen: row.created_at
+          });
+        }
+        map.get(key).count += 1;
+      }
+
+      const aggregated = Array.from(map.values()).sort((a, b) => b.count - a.count);
+
+      document.getElementById("statTotal").textContent = rawLogs.length.toLocaleString();
+      document.getElementById("statUnique").textContent = aggregated.length.toLocaleString();
+      document.getElementById("statZero").textContent = zeroSearches.toLocaleString();
+
+      if (rawLogs.length === 0) {
+        body.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">No searches logged yet. Run a search on your homepage and click Refresh Now.</div>`;
+        return;
+      }
+
+      if (activeTab === "recent") {
+        body.innerHTML = rawLogs.slice(0, 50).map(r => `
+          <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <div class="text-white font-medium truncate">${escapeHtml(r.query)}</div>
+              <div class="text-[11px] text-slate-500">${new Date(r.created_at).toLocaleString()}</div>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded ${
+              r.results_count === 0
+                ? "bg-amber-950/60 text-amber-400 border border-amber-800/50"
+                : "bg-slate-800 text-slate-300"
+            }">
+              ${r.results_count} results
+            </span>
+          </div>
+        `).join("");
+        return;
+      }
+
+      const list = activeTab === "zero"
+        ? aggregated.filter(item => item.lastResults === 0)
+        : aggregated;
+
+      if (list.length === 0) {
+        body.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">No 0-result searches found.</div>`;
+        return;
+      }
+
+      body.innerHTML = list.map((item, idx) => `
+        <div class="px-5 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-xs font-mono text-slate-500 w-6">#${idx + 1}</span>
+            <div class="min-w-0">
+              <div class="text-white font-medium truncate">${escapeHtml(item.query)}</div>
+              <div class="text-[11px] text-slate-500">
+                Last matched ${item.lastResults} result(s) &bull; ${new Date(item.lastSeen).toLocaleDateString()}
+              </div>
+            </div>
+          </div>
+          <span class="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-slate-800 text-vyra-400 border border-slate-700 flex-shrink-0">
+            ${item.count}x
+          </span>
+        </div>
+      `).join("");
+    }
+
+    loadKeywordStats();
+  </script>
+</body>
+</html>
