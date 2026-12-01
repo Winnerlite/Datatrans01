@@ -19,7 +19,7 @@
 
    <script async src="https://ss.mrmnd.com/static/dad33d82-e17c-4d03-8479-71468d9c36c6.js"></script>
 
-    <!--clarity --
+    <!--clarity 
    <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1394,12 +1394,21 @@ body * {
                     </div>
             `;
 
-            if (filtered.length === 0) {
+          if (filtered.length === 0) {
                 html += `
                     <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-8 text-center">
                         <h3 class="text-white font-semibold mb-2">No matches found for "${escapeHtml(currentQueryText)}"</h3>
-                        <p class="text-sm text-slate-500 mb-4">Try searching a city or route like "Lagos to Abuja", "GIGM", or "Enugu".</p>
-                        <button type="button" onclick="showDefaultView()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs rounded-lg transition-colors">Reset Search</button>
+                        <p class="text-sm text-slate-400 max-w-md mx-auto mb-5">
+                            We don't have an indexed fare for that route yet—ask active commuters and park agents in our WhatsApp VIP group for live park prices.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <a href="/intercitypricesvip.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-vyra-500/40 text-vyra-400 text-xs font-semibold rounded-lg transition-colors">
+                                Ask WhatsApp VIP Group &rarr;
+                            </a>
+                            <button type="button" onclick="showDefaultView()" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs rounded-lg transition-colors">
+                                Reset Search
+                            </button>
+                        </div>
                     </div>
                 `;
             } else {
