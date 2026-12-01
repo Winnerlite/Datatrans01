@@ -2,10 +2,10 @@
   {
     "id": "ad-lagos-abuja-01",
     "active": true,
-    "sponsorName": "ABC Transport Plc (Executive Coach)",
-    "headline": "Lagos to Abuja Daily Luxury & Sleeper Coaches — Book Direct",
+    "sponsorName": "share2RideGO",
+    "headline": "Lagos to Abuja 80% cheaper Book Direct",
     "description": "Departing Jibowu & Amuwo Odofin daily at 6:30 AM. Full AC, onboard refreshment, and verified Utako terminal drop-off.",
-    "promoFare": 38500,
+    "promoFare": 12000,
     "targetRoutes": [
       { "from": "Lagos", "to": "Abuja" },
       { "from": "Abuja", "to": "Lagos" }
