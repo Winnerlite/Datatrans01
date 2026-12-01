@@ -19,7 +19,7 @@
 
    <script async src="https://ss.mrmnd.com/static/dad33d82-e17c-4d03-8479-71468d9c36c6.js"></script>
 
-    <!--clarity 
+    <!--clarity -->
    <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -27,7 +27,7 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wd1uwi6qao");
 </script>
--->
+
 
 
 
@@ -1363,6 +1363,19 @@ function trackSearchQuery(rawQuery, resultCount) {
             currentRankedResults = rankDocuments(searchDocuments, parseSearchQuery(query));
 currentRankedResults = rankDocuments(searchDocuments, parseSearchQuery(query));
 trackSearchQuery(query, currentRankedResults.length);
+
+// Log normalized keyword + result count to SupaB
+            if (typeof supabaseClient !== "undefined") {
+                supabaseClient
+                    .from("search_logs")
+                    .insert([{
+                        query: query.toLowerCase(),
+                        results_count: currentRankedResults.length
+                    }])
+                    .then(({ error }) => {
+                        if (error) console.warn("Search log skipped:", error.message);
+                    });
+            }
 
             loader.classList.add("hidden");
             renderRankedResults();
