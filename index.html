@@ -19,7 +19,7 @@
 
    <script async src="https://ss.mrmnd.com/static/dad33d82-e17c-4d03-8479-71468d9c36c6.js"></script>
 
-    <!--clarity -->
+    <!--clarity 
    <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -27,17 +27,11 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wd1uwi6qao");
 </script>
+  -->
 
 
 
 
-
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8811533407841930"
-     crossorigin="anonymous"></script>
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8811533407841930"
-     crossorigin="anonymous"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -294,10 +288,10 @@
             }
 
             /* Button sizing (keep quick-tag chips compact) */
-            button:not(.quick-tag-chip) {
-                min-height: 44px;
-                touch-action: manipulation;
-            }
+           button:not(.quick-tag-chip):not(.filter-pill) {
+    min-height: 44px;
+    touch-action: manipulation;
+}
 
             /* Fix background glow overflow */
             .absolute.top-20 {
@@ -446,18 +440,21 @@ body * {
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                         </div>
                         <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Search 'Lagos', 'GIGM', 'Abuja'..."
-                            class="w-full bg-transparent border-none focus:ring-0 focus:outline-none text-white text-lg placeholder-slate-500 h-12 px-4"
-                            autocomplete="off"
-                            style="font-size: 16px;"
-                        >
-                        <button onclick="performSearch()" id="searchBtn" class="bg-vyra-600 hover:bg-vyra-500 text-white px-4 md:px-6 py-2.5 rounded-lg font-medium transition-colors shadow-lg shadow-vyra-900/30 flex-shrink-0">
-                            Search
-                        </button>
-                    </div>
-                </div>
+    type="text"
+    id="searchInput"
+    placeholder="Search 'Lagos to Abuja', 'GIGM', 'Enugu'..."
+    class="w-full bg-transparent border-none focus:ring-0 focus:outline-none text-white text-lg placeholder-slate-500 h-12 px-4"
+    autocomplete="off"
+    style="font-size: 16px;"
+>
+<button type="button" id="clearSearchBtn" onclick="showDefaultView()" class="hidden quick-tag-chip text-slate-500 hover:text-slate-300 px-2 text-lg">&times;</button>
+<button onclick="performSearch()" id="searchBtn" class="bg-vyra-600 hover:bg-vyra-500 text-white px-4 md:px-6 py-2.5 rounded-lg font-medium transition-colors shadow-lg shadow-vyra-900/30 flex-shrink-0">
+    Search
+</button>
+</div>
+<div id="autocompleteBox" class="hidden absolute left-0 right-0 mt-2 bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-xl shadow-xl overflow-hidden text-left z-50"></div>
+</div>
+
 
                 <!-- Quick Search Tags -->
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-2 page-load-fade" style="animation-delay: 0.6s;">
@@ -489,7 +486,8 @@ body * {
                         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse-slow"></span>
                         <p class="text-xs font-mono text-vyra-500 uppercase tracking-widest">Live Transport Updates</p>
                     </div>
-<div id="tickerContent" class="glass-panel px-4 md:px-6 py-4 rounded-xl w-full max-w-lg transition-all duration-700 opacity-100 transform translate-y-0 border border-slate-700/50 hover:border-slate-600/50">
+<div id="tickerContent" onclick="searchFromTicker()" class="cursor-pointer glass-panel px-4 md:px-6 py-4 rounded-xl w-full max-w-lg transition-all duration-700 opacity-100 transform translate-y-0 border border-slate-700/50 hover:border-slate-600/50">
+
     <div class="flex flex-col gap-3">
         <!-- Company + BUS tag -->
         <div class="flex items-center gap-2 flex-wrap">
@@ -614,13 +612,13 @@ body * {
     </div>
 
     <div id="homeBlogFeed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="col-span-full flex justify-center py-10">
+        <div class="w-1.5 h-1.5 bg-vyra-500 rounded-full animate-bounce"></div>
+        <div class="w-1.5 h-1.5 bg-vyra-500 rounded-full animate-bounce mx-1.5" style="animation-delay: 0.1s"></div>
+        <div class="w-1.5 h-1.5 bg-vyra-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
     </div>
-        <div class="col-span-full flex justify-center py-10">
-            <div class="w-1.5 h-1.5 bg-vyra-500 rounded-full animate-bounce"></div>
-            <div class="w-1.5 h-1.5 bg-vyra-500 rounded-full animate-bounce mx-1.5" style="animation-delay: 0.1s"></div>
-            <div class="w-1.5 h-1.5 bg-vyra-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
-        </div>
-    </div>
+</div>
+
     </section>
 
 
@@ -991,97 +989,329 @@ body * {
             }
         });
 
-        // Ticker Logic
-        const tickerContent = document.getElementById('tickerContent');
+       /* =========================================================
+           UNIFIED SEARCH ENGINE (search-index.json) & LIVE TICKER
+        ========================================================= */
+        const SEARCH_INDEX_URL = "https://raw.githubusercontent.com/Winnerlite/Datatrans01/refs/heads/main/search-index.json";
+        const CACHE_KEY = "icp_search_index_v1";
+        const CACHE_TTL_MS = 10 * 60 * 1000;
+
+      let SEARCH_RANKING = { queryBoosts: {}, cityAliases: {} };
+
+        function normalizeCity(raw) {
+            if (!raw || typeof raw !== "string") return "";
+            const cleaned = raw.trim().toLowerCase();
+            for (const [canonical, variants] of Object.entries(SEARCH_RANKING.cityAliases || {})) {
+                if (canonical.toLowerCase() === cleaned || variants.includes(cleaned)) return canonical;
+            }
+            return raw.replace(/\(fct\)/gi, "").replace(/\bstate\b/gi, "").trim().replace(/\b\w/g, c => c.toUpperCase());
+        }
+
+        let searchDocuments = [];
+        let indexReadyPromise = null;
+        let currentRankedResults = [];
+        let currentActiveFilter = "all";
+        let currentQueryText = "";
+
+        const tickerContent = document.getElementById("tickerContent");
         let tickerData = [];
         let tickerIndex = 0;
 
-        async function fetchTickerData() {
-            try {
-                const popularLocations = ['Lagos', 'Abuja', 'Port Harcourt', 'Kano'];
-                const randomLocation = popularLocations[Math.floor(Math.random() * popularLocations.length)];
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
 
-                const response = await fetch(`/api/search?q=${encodeURIComponent(randomLocation)}`);
-                if (!response.ok) throw new Error('Ticker API Error');
-                const data = await response.json();
+      function loadSearchIndex() {
+            if (indexReadyPromise) return indexReadyPromise;
 
-                if (data.results && data.results.routes && data.results.routes.length > 0) {
-                    tickerData = processTickerRoutes(data.results.routes, randomLocation);
-                } else {
-                    tickerData = [];
+            indexReadyPromise = (async () => {
+                try {
+                    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && Array.isArray(cached.documents) && (Date.now() - cached.savedAt) < CACHE_TTL_MS) {
+                            searchDocuments = cached.documents;
+                            if (cached.ranking) SEARCH_RANKING = cached.ranking;
+                            hydrateTickerFromIndex();
+                            return searchDocuments;
+                        }
+                    }
+                } catch (_) {}
+
+                for (const url of [SEARCH_INDEX_URL, "/search-index.json"]) {
+                    try {
+                        const res = await fetch(url);
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data && Array.isArray(data.documents)) {
+                            searchDocuments = data.documents;
+                            if (data.ranking) SEARCH_RANKING = data.ranking;
+                            try {
+                                sessionStorage.setItem(CACHE_KEY, JSON.stringify({
+                                    savedAt: Date.now(),
+                                    ranking: SEARCH_RANKING,
+                                    documents: searchDocuments
+                                }));
+                            } catch (_) {}
+                            hydrateTickerFromIndex();
+                            return searchDocuments;
+                        }
+                    } catch (err) {
+                        console.warn("Search index fallback:", url, err);
+                    }
                 }
-            } catch (error) {
-                console.warn('Failed to fetch ticker data:', error);
-                tickerData = [];
-            }
+                return searchDocuments;
+            })();
+
+            return indexReadyPromise;
         }
 
-        function processTickerRoutes(routes, location) {
-    const tickerItems = [];
-    routes.forEach(route => {
-        const routeParts = route.route ? route.route.split('-') : [];
-        if (routeParts.length === 2 && route.prices) {
-            const companies = Object.entries(route.prices);
-            if (companies.length > 0) {
-                const [company, priceData] = companies[0];
-                // Handle new nested JSON
-                const price = (typeof priceData === 'object' && priceData !== null) ? priceData.default : priceData;
-                tickerItems.push({
-                    company: company,
-                    from: routeParts[0],
-                    to: routeParts[1],
-                    price: `NGN${price.toLocaleString()}`
-                });
+
+        function hydrateTickerFromIndex() {
+            const routes = searchDocuments.filter(d =>
+                (d.type === "live_trip" || d.type === "route_corridor") && d.from && d.to && d.priceMin
+            );
+            if (routes.length > 0) {
+                tickerData = routes.slice(0, 10).map(d => ({
+                    company: d.company || (d.operators && d.operators[0] ? d.operators[0].company : "Verified Operator"),
+                    from: d.from,
+                    to: d.to,
+                    price: `₦${Number(d.priceMin).toLocaleString()}`
+                }));
+                updateTicker();
             }
         }
-    });
-    return tickerItems.slice(0, 5);
-}
-
-
 
         function updateTicker() {
-            if(document.getElementById('defaultView').classList.contains('hidden')) return;
-            if (tickerData.length === 0) return;
+            if (document.getElementById("defaultView").classList.contains("hidden")) return;
+            if (tickerData.length === 0 || !tickerContent) return;
 
-            tickerContent.classList.remove('opacity-100', 'translate-y-0');
-            tickerContent.classList.add('opacity-0', 'translate-y-4');
+            tickerContent.classList.remove("opacity-100", "translate-y-0");
+            tickerContent.classList.add("opacity-0", "translate-y-4");
 
             setTimeout(() => {
                 const data = tickerData[tickerIndex];
-                document.getElementById('tickerCompany').textContent = data.company;
-                document.getElementById('tickerFrom').textContent = data.from;
-                document.getElementById('tickerTo').textContent = data.to;
-                document.getElementById('tickerPrice').textContent = data.price;
+                document.getElementById("tickerCompany").textContent = data.company;
+                document.getElementById("tickerFrom").textContent = data.from;
+                document.getElementById("tickerTo").textContent = data.to;
+                document.getElementById("tickerPrice").textContent = data.price;
+                tickerContent.dataset.query = `${data.from} to ${data.to}`;
 
                 tickerIndex = (tickerIndex + 1) % tickerData.length;
+                tickerContent.classList.remove("opacity-0", "translate-y-4");
+                tickerContent.classList.add("opacity-100", "translate-y-0");
+            }, 400);
+        }
 
-                tickerContent.classList.remove('opacity-0', 'translate-y-4');
-                tickerContent.classList.add('opacity-100', 'translate-y-0');
-            }, 500);
+        function searchFromTicker() {
+            const q = (tickerContent && tickerContent.dataset.query) || "Lagos to Abuja";
+            quickSearch(q);
         }
 
         async function initializeTicker() {
-            await fetchTickerData();
-            setInterval(updateTicker, 3000);
-            setInterval(fetchTickerData, 120000);
+            await loadSearchIndex();
+            setInterval(updateTicker, 3500);
         }
 
-        // Search Logic
-        const input = document.getElementById('searchInput');
-        const defaultView = document.getElementById('defaultView');
-        const resultsArea = document.getElementById('resultsArea');
-        const loader = document.getElementById('loader');
+        const input = document.getElementById("searchInput");
+        const defaultView = document.getElementById("defaultView");
+        const resultsArea = document.getElementById("resultsArea");
+        const loader = document.getElementById("loader");
 
-        if(input){
-            input.addEventListener('keypress', function (e) {
-                if (e.key === 'Enter') performSearch();
+        if (input) {
+            input.addEventListener("input", function (e) {
+                renderAutocomplete(e.target.value);
+            });
+            input.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") performSearch();
             });
         }
 
+        document.addEventListener("click", function (e) {
+            const box = document.getElementById("autocompleteBox");
+            if (box && input && !box.contains(e.target) && e.target !== input) {
+                box.classList.add("hidden");
+            }
+        });
+
         initializeTicker();
 
+        function parseSearchQuery(rawQuery) {
+            const q = rawQuery.trim();
+            const qLower = q.toLowerCase();
+            let from = "";
+            let to = "";
+
+            const routeMatch = q.match(/^(.+?)\s*(?:->|→|–|—|-|\bto\b)\s*(.+)$/i);
+            if (routeMatch) {
+                from = SEARCH_RANKING.normalizeCity(routeMatch[1]);
+                to = SEARCH_RANKING.normalizeCity(routeMatch[2]);
+            } else {
+                for (const [canonical, variants] of Object.entries(SEARCH_RANKING.cityAliases)) {
+                    if (canonical.toLowerCase() === qLower || variants.includes(qLower)) {
+                        from = canonical;
+                        break;
+                    }
+                }
+            }
+
+            const tokens = qLower
+                .split(/[\s,;|/()\-]+/)
+                .filter(t => t.length >= 2 && t !== "to" && t !== "bus" && t !== "price" && t !== "fare");
+
+            return {
+                raw: q,
+                lower: qLower,
+                from,
+                to,
+                tokens,
+                hasSafetyIntent: /\b(safe|safety|scam|review|night|accident|women|crime|danger)\b/i.test(qLower),
+                hasTerminalIntent: /\b(park|terminal|address|phone|contact|office|number|location)\b/i.test(qLower)
+            };
+        }
+
+        function rankDocuments(docs, parsed) {
+            const B = SEARCH_RANKING.queryBoosts;
+            const scored = [];
+
+            for (const doc of docs) {
+                let score = 0;
+                let matched = false;
+
+                const titleLower = (doc.title || "").toLowerCase();
+                const subtitleLower = (doc.subtitle || "").toLowerCase();
+                const snippetLower = (doc.snippet || "").toLowerCase();
+                const companyLower = (doc.company || "").toLowerCase();
+                const docFrom = doc.from || "";
+                const docTo = doc.to || "";
+                const keywords = Array.isArray(doc.keywords) ? doc.keywords : [];
+
+                if (doc.type === "sponsored_ad") {
+                    const targetRoutes = Array.isArray(doc.targetRoutes) ? doc.targetRoutes : [];
+                    const targetCities = Array.isArray(doc.targetCities) ? doc.targetCities : [];
+                    const exactAdRoute = parsed.from && parsed.to && targetRoutes.some(r => r.from === parsed.from && r.to === parsed.to);
+                    const cityAdMatch = (parsed.from && targetCities.includes(parsed.from)) || (parsed.to && targetCities.includes(parsed.to));
+                    const tokenAdMatch = parsed.tokens.some(tok => titleLower.includes(tok) || companyLower.includes(tok) || keywords.includes(tok));
+
+                    if (exactAdRoute || cityAdMatch || tokenAdMatch) {
+                        scored.push({ doc, score: (doc.baseWeight || 1000) + (exactAdRoute ? 200 : 50) });
+                    }
+                    continue;
+                }
+
+                if (parsed.from && parsed.to) {
+                    if (docFrom === parsed.from && docTo === parsed.to) {
+                        score += B.exactRouteMatch;
+                        matched = true;
+                    } else if (docFrom === parsed.to && docTo === parsed.from) {
+                        score += B.reverseRouteMatch;
+                        matched = true;
+                    } else if (Array.isArray(doc.mentionedCities) && doc.mentionedCities.includes(parsed.from) && doc.mentionedCities.includes(parsed.to)) {
+                        score += 85;
+                        matched = true;
+                    }
+                } else if (parsed.from) {
+                    if (docFrom === parsed.from || docTo === parsed.from) {
+                        score += B.fromCityMatch;
+                        matched = true;
+                    } else if (Array.isArray(doc.states) && doc.states.includes(parsed.from)) {
+                        score += 45;
+                        matched = true;
+                    } else if (Array.isArray(doc.mentionedCities) && doc.mentionedCities.includes(parsed.from)) {
+                        score += 35;
+                        matched = true;
+                    }
+                }
+
+                if (companyLower && (companyLower === parsed.lower || companyLower.includes(parsed.lower) || keywords.includes(parsed.lower))) {
+                    score += B.companyExactMatch;
+                    matched = true;
+                }
+
+                let tokenHits = 0;
+                for (const tok of parsed.tokens) {
+                    if (titleLower.includes(tok)) {
+                        score += B.titleKeywordHit;
+                        tokenHits++;
+                    } else if (keywords.includes(tok) || keywords.some(k => k.startsWith(tok))) {
+                        score += B.aliasKeywordHit;
+                        tokenHits++;
+                    } else if (subtitleLower.includes(tok) || snippetLower.includes(tok)) {
+                        score += 10;
+                        tokenHits++;
+                    }
+                }
+
+                if (tokenHits > 0) matched = true;
+                if (!matched) continue;
+
+                score += (Number(doc.baseWeight) || 50);
+                if (doc.type === "live_trip" && Number(doc.openSeats) > 0) score += B.hasLiveSeatsBonus;
+                if (parsed.hasSafetyIntent && (doc.type === "blog_post" || doc.type === "city_intel")) score += B.safetyIntentBlogBoost;
+                if (parsed.hasTerminalIntent && doc.type === "terminal") score += B.terminalIntentBoost;
+
+                scored.push({ doc, score });
+            }
+
+            scored.sort((a, b) => b.score - a.score);
+            return scored.map(s => s.doc);
+        }
+
+        function renderAutocomplete(rawVal) {
+            const box = document.getElementById("autocompleteBox");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (clearBtn) clearBtn.classList.toggle("hidden", !rawVal.trim());
+            if (!box) return;
+
+            const q = rawVal.trim();
+            if (q.length < 2 || searchDocuments.length === 0) {
+                box.classList.add("hidden");
+                return;
+            }
+
+            const matches = rankDocuments(searchDocuments, parseSearchQuery(q))
+                .filter(d => d.type !== "sponsored_ad")
+                .slice(0, 5);
+
+            if (matches.length === 0) {
+                box.classList.add("hidden");
+                return;
+            }
+
+            const labels = {
+                live_trip: "Live Fare",
+                route_corridor: "Route",
+                operator: "Operator",
+                terminal: "Terminal",
+                city_intel: "City",
+                blog_post: "Guide"
+            };
+
+            box.innerHTML = matches.map(m => {
+                const nextQuery = m.from && m.to ? `${m.from} to ${m.to}` : (m.company || m.from || m.title);
+                return `
+                    <button type="button" onclick="quickSearch('${escapeHtml(nextQuery).replace(/'/g, "\\'")}')" class="w-full px-4 py-3 hover:bg-slate-800/80 flex items-center justify-between gap-3 border-b border-slate-800/60 last:border-0 text-left transition-colors">
+                        <div class="min-w-0">
+                            <div class="text-sm text-slate-200 font-medium truncate">${escapeHtml(m.title)}</div>
+                            <div class="text-xs text-slate-500 truncate">${escapeHtml(m.subtitle || "")}</div>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 flex-shrink-0">
+                            ${labels[m.type] || "Result"}
+                        </span>
+                    </button>
+                `;
+            }).join("");
+
+            box.classList.remove("hidden");
+        }
+
         function quickSearch(term) {
+            const box = document.getElementById("autocompleteBox");
+            if (box) box.classList.add("hidden");
             if (!input) return;
             input.value = term;
             performSearch();
@@ -1091,285 +1321,183 @@ body * {
             const query = input.value.trim();
             if (!query) return;
 
-            defaultView.classList.add('hidden');
-            resultsArea.classList.add('hidden');
-            loader.classList.remove('hidden');
+            const box = document.getElementById("autocompleteBox");
+            if (box) box.classList.add("hidden");
 
-            try {
-                const apiUrl = `/api/search?q=${encodeURIComponent(query)}`;
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error(`API Error: ${response.status}`);
-                const apiData = await response.json();
+            defaultView.classList.add("hidden");
+            resultsArea.classList.add("hidden");
+            loader.classList.remove("hidden");
 
-                if (apiData.results && (apiData.results.companies || apiData.results.routes || apiData.results.states)) {
-                    processApiResults(query, apiData);
-                } else {
-                    throw new Error('No results found for your search');
-                }
-            } catch (error) {
-                showError(error.message);
-            }
+            await loadSearchIndex();
+
+            currentQueryText = query;
+            currentActiveFilter = "all";
+            currentRankedResults = rankDocuments(searchDocuments, parseSearchQuery(query));
+
+            loader.classList.add("hidden");
+            renderRankedResults();
+            resultsArea.classList.remove("hidden");
         }
 
-        function showError(message) {
-            loader.classList.add('hidden');
-            resultsArea.classList.remove('hidden');
-            resultsArea.innerHTML = `
-                <div class="max-w-2xl mx-auto text-center px-4">
-                    <div class="bg-red-900/20 border border-red-800 rounded-2xl p-8 mb-6">
-                        <h3 class="text-xl font-bold text-white mb-2">Search Failed</h3>
-                        <p class="text-red-300 mb-4">${message}</p>
+        function setResultFilter(tab) {
+            currentActiveFilter = tab;
+            renderRankedResults();
+        }
+
+        function filterMatchesTab(doc, tab) {
+            if (tab === "all") return true;
+            if (tab === "fares") return doc.type === "sponsored_ad" || doc.type === "live_trip" || doc.type === "route_corridor";
+            if (tab === "operators") return doc.type === "operator" || doc.type === "terminal";
+            if (tab === "cities") return doc.type === "city_intel";
+            if (tab === "guides") return doc.type === "blog_post";
+            return true;
+        }
+
+        function renderRankedResults() {
+            const filtered = currentRankedResults.filter(d => filterMatchesTab(d, currentActiveFilter));
+            const counts = {
+                all: currentRankedResults.length,
+                fares: currentRankedResults.filter(d => filterMatchesTab(d, "fares")).length,
+                operators: currentRankedResults.filter(d => filterMatchesTab(d, "operators")).length,
+                cities: currentRankedResults.filter(d => filterMatchesTab(d, "cities")).length,
+                guides: currentRankedResults.filter(d => filterMatchesTab(d, "guides")).length
+            };
+
+            const tabs = [
+                { key: "all", label: `All (${counts.all})` },
+                { key: "fares", label: `Fares (${counts.fares})` },
+                { key: "operators", label: `Operators & Parks (${counts.operators})` },
+                { key: "cities", label: `Cities (${counts.cities})` },
+                { key: "guides", label: `Guides (${counts.guides})` }
+            ];
+
+            let html = `
+                <div class="max-w-3xl mx-auto px-2 sm:px-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Showing <strong class="text-slate-200">${filtered.length}</strong> result${filtered.length === 1 ? "" : "s"} for
+                            <span class="text-vyra-400 font-medium">"${escapeHtml(currentQueryText)}"</span>
+                        </p>
+                        <button type="button" onclick="showDefaultView()" class="quick-tag-chip text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 transition-colors">
+                            Back to Search
+                        </button>
                     </div>
-                    <button onclick="showDefaultView()" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white rounded-lg transition-colors">Back to Search</button>
-                </div>
+
+                    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-5">
+                        ${tabs.map(t => `
+                            <button type="button" onclick="setResultFilter('${t.key}')" class="filter-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                                currentActiveFilter === t.key
+                                    ? "bg-slate-800 text-vyra-400 border-vyra-500/40"
+                                    : "bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200"
+                            }">${t.label}</button>
+                        `).join("")}
+                    </div>
+            `;
+
+            if (filtered.length === 0) {
+                html += `
+                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-8 text-center">
+                        <h3 class="text-white font-semibold mb-2">No matches found for "${escapeHtml(currentQueryText)}"</h3>
+                        <p class="text-sm text-slate-500 mb-4">Try searching a city or route like "Lagos to Abuja", "GIGM", or "Enugu".</p>
+                        <button type="button" onclick="showDefaultView()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs rounded-lg transition-colors">Reset Search</button>
+                    </div>
+                `;
+            } else {
+                html += `<div class="space-y-4">`;
+                filtered.slice(0, 25).forEach(doc => {
+                    html += renderCalmResultCard(doc);
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            resultsArea.innerHTML = html;
+        }
+
+        function renderCalmResultCard(doc) {
+            if (doc.type === "sponsored_ad") {
+                return `
+                    <div class="result-card bg-slate-900/70 border border-slate-700/80 rounded-xl p-5">
+                        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                            <span class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-800 text-vyra-400 border border-slate-700">
+                                ${escapeHtml(doc.badge || "Sponsored")}
+                            </span>
+                            ${doc.priceMin ? `<span class="text-sm font-mono font-bold text-slate-200">₦${Number(doc.priceMin).toLocaleString()}</span>` : ""}
+                        </div>
+                        <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener" class="block group">
+                            <h3 class="text-base sm:text-lg font-semibold text-white group-hover:text-vyra-400 transition-colors mb-1">${escapeHtml(doc.title)}</h3>
+                            <p class="text-xs text-slate-500 mb-2">${escapeHtml(doc.subtitle || "")}</p>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-3">${escapeHtml(doc.snippet || "")}</p>
+                        </a>
+                        <a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-vyra-400 text-xs font-medium transition-colors">
+                            ${escapeHtml(doc.ctaLabel || "Book Direct")} &rarr;
+                        </a>
+                    </div>
+                `;
+            }
+
+            const typeNames = {
+                live_trip: "Live Schedule",
+                route_corridor: "Route Fares",
+                operator: "Operator",
+                terminal: "Terminal",
+                city_intel: "City Guide",
+                blog_post: "Article"
+            };
+
+            let offersHtml = "";
+            if (doc.type === "route_corridor" && Array.isArray(doc.operators) && doc.operators.length > 0) {
+                offersHtml = `
+                    <div class="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${doc.operators.slice(0, 4).map((op, i) => `
+                            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs">
+                                <span class="text-slate-300 truncate pr-2">${escapeHtml(op.company)}</span>
+                                <span class="font-mono font-semibold ${i === 0 ? "text-vyra-400" : "text-slate-300"}">₦${Number(op.fare).toLocaleString()}</span>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }
+
+            const firstPhone = doc.phone ? doc.phone.split(",")[0].trim() : "";
+            const phoneHtml = firstPhone
+                ? `<a href="tel:${escapeHtml(firstPhone)}" class="inline-flex items-center gap-1.5 text-xs text-vyra-400 hover:underline mt-2.5">
+                    Call ${escapeHtml(doc.phone)}
+                   </a>`
+                : "";
+
+            return `
+                <article class="result-card bg-slate-900/50 border border-slate-800 rounded-xl p-5">
+                    <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                        <span class="text-[11px] font-medium px-2.5 py-0.5 rounded bg-slate-800/80 text-slate-400 border border-slate-700/70">
+                            ${typeNames[doc.type] || "Result"}
+                        </span>
+                        ${doc.badge ? `<span class="text-xs font-mono font-semibold text-vyra-400">${escapeHtml(doc.badge)}</span>` : ""}
+                    </div>
+
+                    <a href="${escapeHtml(doc.url || "#")}" class="block group">
+                        <h3 class="text-base sm:text-lg font-semibold text-white group-hover:text-vyra-400 transition-colors leading-snug mb-1">
+                            ${escapeHtml(doc.title)}
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-2">${escapeHtml(doc.subtitle || "")}</p>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(doc.snippet || "")}</p>
+                    </a>
+
+                    ${offersHtml}
+                    ${phoneHtml}
+                </article>
             `;
         }
 
         function showDefaultView() {
-            resultsArea.classList.add('hidden');
-            defaultView.classList.remove('hidden');
-            input.value = '';
+            const box = document.getElementById("autocompleteBox");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (box) box.classList.add("hidden");
+            if (clearBtn) clearBtn.classList.add("hidden");
+            resultsArea.classList.add("hidden");
+            defaultView.classList.remove("hidden");
+            input.value = "";
             input.focus();
-        }
-
-        // --- DATA PROCESSING FUNCTIONS ---
-
-        function processTerminalsFromApi(results, stateData) {
-            if (stateData && stateData.majorTerminals && stateData.majorTerminals.length > 0) {
-                return stateData.majorTerminals.map(terminal => {
-                    if (typeof terminal === 'object' && terminal !== null) {
-                        return {
-                            name: terminal.name,
-                            address: terminal.address,
-                            phone: terminal.phone, // ✅ Capturing Phone
-                            area: stateData.name
-                        };
-                    }
-                    return { name: terminal, address: '', phone: '', area: stateData.name };
-                });
-            }
-            if (results.terminals && results.terminals.length > 0) {
-                return results.terminals.map(t => ({
-                    name: t.name || 'Unknown Terminal',
-                    address: t.address || '',
-                    phone: t.phone || '', // ✅ Capturing Phone
-                    area: t.area || t.state || 'Unknown Area'
-                }));
-            }
-            return [];
-        }
-
-        function processCompanyTerminalsFromApi(companyData) {
-            if (companyData.terminals && Object.keys(companyData.terminals).length > 0) {
-                return Object.entries(companyData.terminals).flatMap(([state, data]) => {
-                    if (Array.isArray(data)) {
-                        return data.map(term => ({
-                            state: state,
-                            name: term.name,
-                            address: term.address,
-                            phone: term.phone // ✅ Capturing Phone
-                        }));
-                    }
-                    return [{
-                        state: state,
-                        name: `${state} Terminal`,
-                        address: data,
-                        phone: ''
-                    }];
-                });
-            }
-            return [];
-        }
-
-        function processRoutesFromApi(apiRoutes) {
-    if (!apiRoutes || apiRoutes.length === 0) return [];
-    return apiRoutes.map(route => {
-        const routeParts = route.route ? route.route.split('-') : [];
-        const options = route.prices ? Object.entries(route.prices).map(([c, p]) => {
-            // Handle new nested JSON
-            const price = (typeof p === 'object' && p !== null) ? p.default : p;
-            return { company: c, price: price, type: "Standard" };
-        }) : [];
-
-        return {
-            from: routeParts[0] || 'Unknown',
-            to: routeParts[1] || 'Unknown',
-            options: options
-        };
-    });
-}
-
-
-        function processApiResults(query, apiData) {
-            const results = apiData.results;
-            let viewType = 'company';
-
-            if (results.routes && results.routes.length > 0) viewType = 'location';
-            else if (results.companies && results.companies.length > 0) viewType = 'company';
-            else if (results.states && results.states.length > 0) viewType = 'location';
-
-            if (viewType === 'location') {
-                const stateData = results.states && results.states.length > 0 ? results.states[0] : null;
-                const processedData = {
-                    type: 'location',
-                    name: stateData ? stateData.name : query,
-                    companies: stateData ? stateData.companies : (results.companies || []),
-                    terminals: processTerminalsFromApi(results, stateData),
-                    routes: processRoutesFromApi(results.routes || [])
-                };
-                renderSmartView(processedData);
-            } else {
-                if (results.companies && results.companies.length > 0) {
-                    const companyData = results.companies[0];
-                    const processedData = {
-                        type: 'company',
-                        name: companyData.name,
-                        logoUrl: companyData.image,
-                        logoInitial: companyData.name.charAt(0).toUpperCase(),
-                        states: companyData.states || [],
-                        terminals: processCompanyTerminalsFromApi(companyData),
-                        basePrice: companyData.basePrice,
-                        serviceAttributes: companyData.serviceAttributes || []
-                    };
-                    renderSmartView(processedData);
-                } else {
-                    throw new Error('No company data found');
-                }
-            }
-            loader.classList.add('hidden');
-            resultsArea.classList.remove('hidden');
-        }
-
-        function renderSmartView(data) {
-            resultsArea.innerHTML = '';
-            if (data.type === 'location') renderLocationView(data);
-            else renderCompanyView(data);
-        }
-
-        function searchCompany(n) { document.getElementById('searchInput').value = n; performSearch(); }
-        function searchLocation(n) { document.getElementById('searchInput').value = n; performSearch(); }
-
-        // --- RENDER FUNCTIONS ---
-
-        function renderLocationView(data) {
-            let html = `
-                <div class="mb-10 px-4">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="p-3 bg-vyra-900/20 rounded-xl border border-vyra-500/20">
-                            <svg class="w-8 h-8 text-vyra-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        </div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white">Transport Data: ${data.name}</h2>
-                    </div>
-                    <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold mb-3">Active Operators in ${data.name}</p>
-                    <div class="flex flex-wrap gap-2">
-                        ${data.companies.map(c => `<button onclick="searchCompany('${c}')" class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 text-sm hover:bg-slate-800 hover:border-slate-600 hover:text-white transition-colors">${c}</button>`).join('')}
-                    </div>
-                </div>
-
-                <div class="grid lg:grid-cols-12 gap-8 px-4">
-                    <div class="lg:col-span-8">
-                        <h3 class="text-white font-semibold mb-4">Popular Routes from ${data.name}</h3>
-                        <div class="space-y-6">
-                            ${data.routes.map(route => `
-                                <div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden">
-                                    <div class="bg-slate-950/50 px-4 py-3 border-b border-slate-800 flex justify-between items-center">
-                                        <div class="font-bold text-white flex items-center gap-2">
-                                            <span class="truncate">${route.from}</span>
-                                            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                                            <span class="text-vyra-400 truncate">${route.to}</span>
-                                        </div>
-                                        <span class="text-xs text-slate-500">${route.options.length} Operators</span>
-                                    </div>
-                                    <div class="divide-y divide-slate-800/50">
-                                        ${route.options.sort((a,b) => a.price - b.price).map((opt, idx) => `
-                                            <div class="px-4 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
-                                                <div>
-                                                    <div class="text-slate-200 font-medium">${opt.company}</div>
-                                                    <div class="text-xs text-slate-500">${opt.type}</div>
-                                                </div>
-                                                <div class="text-right">
-                                                    <div class="text-base font-mono font-bold ${idx === 0 ? 'text-green-400' : 'text-slate-300'}">NGN${opt.price.toLocaleString()}</div>
-                                                </div>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                    <div class="lg:col-span-4">
-                        <div class="sticky top-24">
-                            <h3 class="text-white font-semibold mb-4">Major Hubs in ${data.name}</h3>
-                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-1">
-                                ${data.terminals.map(t => `
-                                    <div class="p-4 hover:bg-white/5 rounded-lg transition-colors border-b border-slate-800 last:border-0">
-                                        <div class="text-slate-200 font-medium">${t.name}</div>
-                                        <div class="text-xs text-slate-500 flex items-start gap-2 mt-1">
-                                            <svg class="w-3 h-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                                            <span class="break-words">${t.address || t.area}</span>
-                                        </div>
-                                        ${t.phone ? `
-                                            <div class="text-xs text-vyra-400 flex items-center gap-2 mt-2">
-                                                <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                                                <a href="tel:${t.phone.split(',')[0].trim()}" class="hover:underline">${t.phone}</a>
-                                            </div>
-                                        ` : ''}
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            resultsArea.innerHTML = html;
-        }
-
-        function renderCompanyView(data) {
-            const logoId = 'cl-' + data.name.replace(/\s/g, '-');
-            const fallbackId = 'li-' + data.name.replace(/\s/g, '-');
-
-            let html = `
-                <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 mb-8 mx-4 relative overflow-hidden">
-                    <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                        <div class="relative w-20 h-20 bg-white rounded-xl flex items-center justify-center">
-                            <img id="${logoId}" src="${data.logoUrl}" class="w-full h-full object-contain p-2 rounded-xl" onerror="this.classList.add('hidden'); document.getElementById('${fallbackId}').classList.remove('hidden');" />
-                            <div id="${fallbackId}" class="absolute inset-0 flex items-center justify-center text-3xl font-bold text-slate-900 ${data.logoUrl ? 'hidden' : ''}">${data.logoInitial}</div>
-                        </div>
-                        <div class="text-center sm:text-left">
-                            <h2 class="text-2xl font-bold text-white mb-2">${data.name}</h2>
-                            ${data.basePrice ? `<div class="text-vyra-400 font-mono font-bold mb-2">Base Price: NGN${data.basePrice.toLocaleString()}</div>` : ''}
-                            <div class="text-sm text-slate-500">${data.states.length} Active States</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid lg:grid-cols-2 gap-8 px-4">
-                    <div>
-                        <h3 class="text-white font-semibold mb-4 border-b border-slate-800 pb-2">Operational States</h3>
-                        <div class="flex flex-wrap gap-3">
-                           ${data.states.map(s => `<button onclick="searchLocation('${s}')" class="px-4 py-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-300 hover:bg-slate-800">${s}</button>`).join('')}
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-white font-semibold mb-4 border-b border-slate-800 pb-2">Major Terminals</h3>
-                        <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
-                             ${data.terminals.map(t => `
-                                <div class="p-4 border-b border-slate-800 last:border-0 hover:bg-slate-800/50">
-                                    <div class="text-vyra-400 font-bold text-sm mb-1">${t.name || t.state + ' Terminal'}</div>
-                                    <div class="text-slate-300 text-xs">${t.address}</div>
-                                    ${t.phone ? `
-                                        <div class="text-xs text-vyra-500 flex items-center gap-2 mt-1.5">
-                                            <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                                            <a href="tel:${t.phone.split(',')[0].trim()}" class="hover:underline">${t.phone}</a>
-                                        </div>
-                                    ` : ''}
-                                </div>
-                             `).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            resultsArea.innerHTML = html;
         }
 
 
