@@ -19,7 +19,7 @@
 
    <script async src="https://ss.mrmnd.com/static/dad33d82-e17c-4d03-8479-71468d9c36c6.js"></script>
 
-    <!--clarity 
+    <!--clarity -->
    <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -27,7 +27,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wd1uwi6qao");
 </script>
-  -->
 
 
 
@@ -1317,6 +1316,35 @@ body * {
             performSearch();
         }
 
+
+function trackSearchQuery(rawQuery, resultCount) {
+    const cleanTerm = rawQuery.trim().toLowerCase();
+    if (!cleanTerm) return;
+
+    // 1. Google Analytics 4 native site-search event
+    if (typeof gtag === "function") {
+        gtag("event", "view_search_results", {
+            search_term: cleanTerm,
+            results_count: resultCount
+        });
+    }
+
+    // 2. Google Tag Manager dataLayer push (for GTM-PSC6DSRM)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+        event: "site_search",
+        search_term: cleanTerm,
+        results_count: resultCount
+    });
+
+    // 3. Microsoft Clarity custom tags (filter recordings by search term or 0-result searches)
+    if (typeof clarity === "function") {
+        clarity("set", "search_term", cleanTerm);
+        clarity("set", "zero_results", resultCount === 0 ? "true" : "false");
+    }
+}
+
+
         async function performSearch() {
             const query = input.value.trim();
             if (!query) return;
@@ -1333,6 +1361,8 @@ body * {
             currentQueryText = query;
             currentActiveFilter = "all";
             currentRankedResults = rankDocuments(searchDocuments, parseSearchQuery(query));
+currentRankedResults = rankDocuments(searchDocuments, parseSearchQuery(query));
+trackSearchQuery(query, currentRankedResults.length);
 
             loader.classList.add("hidden");
             renderRankedResults();
