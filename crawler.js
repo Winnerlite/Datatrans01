@@ -418,6 +418,7 @@ async function runCrawler() {
         blog_post: documents.filter(d => d.type === "blog_post").length
       }
     },
+    ranking: RANKING,
     documents
   };
 
