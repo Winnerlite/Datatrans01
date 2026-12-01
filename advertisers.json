@@ -3,15 +3,15 @@
     "id": "ad-lagos-abuja-01",
     "active": true,
     "sponsorName": "share2RideGO",
-    "headline": "Lagos to Abuja 80% cheaper Book Direct",
-    "description": "Departing Jibowu & Amuwo Odofin daily at 6:30 AM. Full AC, onboard refreshment, and verified Utako terminal drop-off.",
+    "headline": "Travel Cheap with Share2RideGo at 12000 from Lagos to Abuja",
+    "description": "Are you in lagos or abuja looking to travel fast and comfortable and ofcourse slash the price of regular bus fares, meet share2rideGO.",
     "promoFare": 12000,
     "targetRoutes": [
       { "from": "Lagos", "to": "Abuja" },
       { "from": "Abuja", "to": "Lagos" }
     ],
     "targetCities": ["Lagos", "Abuja"],
-    "ctaLabel": "Call / WhatsApp Jibowu Desk",
+    "ctaLabel": "Get Started",
     "ctaUrl": "https://wa.me/2348139862090?text=Hello%20ABC%20Transport%2C%20I%20saw%20your%20Lagos-Abuja%20listing%20on%20IntercityPrices",
     "badge": "Sponsored • Verified Operator",
     "priority": 100,
