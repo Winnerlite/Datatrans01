@@ -59,7 +59,7 @@ async function fetchSupabaseTrips() {
   return res.json();
 }
 
-function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks }) {
+function buildTripPageHtml({ slug, from, to, trips, allRouteLinks }) {
   const canonicalUrl = `${SITE_URL}/trips/${slug}.html`;
   const vipUrl = `/intercitypricesvip.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
   const routeCompareUrl = `/route.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
@@ -71,8 +71,8 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
   const boardingParks = [...new Set(trips.map(t => t.boarding).filter(Boolean))];
   const departures = [...new Set(trips.map(t => t.departure).filter(Boolean))];
 
-  const pageTitle = `${from} to ${to} Bus Fare & Live Schedules (2026)${minFare ? ` – From ₦${minFare.toLocaleString()}` : ""} | Intercity Prices`;
-  const metaDesc = `Compare live 2026 bus ticket prices from ${from} to ${to}${minFare ? ` starting at ₦${minFare.toLocaleString()}` : ""}. Check ${operators.slice(0, 3).join(", ")} departure times, boarding parks, and available seats.`;
+  const pageTitle = `${from} to ${to} by Road: Bus Fare & Live Schedules (2026)${minFare ? ` – From ₦${minFare.toLocaleString()}` : ""} | Intercity Prices`;
+  const metaDesc = `Travelling from ${from} to ${to} by road? Compare live 2026 bus ticket prices${minFare ? ` starting at ₦${minFare.toLocaleString()}` : ""}, ${operators.slice(0, 3).join(", ")} departure times, and boarding parks.`;
 
   const scheduleRowsHtml = trips.map(trip => {
     const providerName = formatProvider(trip.provider);
@@ -116,7 +116,7 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
     .slice(0, 10)
     .map(r => `
       <a href="/trips/${r.slug}.html" class="flex items-center justify-between text-slate-300 hover:text-vyra-400 bg-slate-950/60 hover:bg-slate-800/70 border border-slate-800/70 p-2.5 rounded-xl transition-all">
-        <span class="font-medium">${escapeHtml(r.from)} &rarr; ${escapeHtml(r.to)}</span>
+        <span class="font-medium">${escapeHtml(r.from)} to ${escapeHtml(r.to)} by road</span>
         <span class="text-xs font-bold text-vyra-400">${r.minFare ? `From ₦${r.minFare.toLocaleString()}` : "View Fares →"}</span>
       </a>
     `).join("");
@@ -128,7 +128,7 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: `${from} to ${to} Bus Fares`, item: canonicalUrl }
+          { "@type": "ListItem", position: 2, name: `${from} to ${to} by Road`, item: canonicalUrl }
         ]
       },
       {
@@ -136,17 +136,17 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
         mainEntity: [
           {
             "@type": "Question",
-            name: `How much is a bus ticket from ${from} to ${to} in 2026?`,
+            name: `How much is ${from} to ${to} by road in 2026?`,
             acceptedAnswer: {
               "@type": "Answer",
               text: minFare
-                ? `Tracked bus fares from ${from} to ${to} start from ₦${minFare.toLocaleString()}${maxFare && maxFare > minFare ? ` up to ₦${maxFare.toLocaleString()}` : ""} across ${operators.join(", ")}.`
-                : `Fares from ${from} to ${to} vary by operator and vehicle class. Compare live schedules on Intercity Prices or ask in the VIP WhatsApp group.`
+                ? `Tracked bus fares from ${from} to ${to} by road start from ₦${minFare.toLocaleString()}${maxFare && maxFare > minFare ? ` up to ₦${maxFare.toLocaleString()}` : ""} across ${operators.join(", ")}.`
+                : `Fares from ${from} to ${to} by road vary by operator and vehicle class. Compare live schedules on Intercity Prices or ask in the VIP WhatsApp group.`
             }
           },
           {
             "@type": "Question",
-            name: `Which transport companies travel from ${from} to ${to}?`,
+            name: `Which transport companies travel from ${from} to ${to} by road?`,
             acceptedAnswer: {
               "@type": "Answer",
               text: `Operators with tracked schedules on the ${from} to ${to} corridor include ${operators.join(", ")}.`
@@ -245,7 +245,7 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
         <span>/</span>
         <a href="${routeCompareUrl}" class="hover:text-slate-300 transition-colors">Route Directory</a>
         <span>/</span>
-        <span class="text-slate-300 font-medium">${escapeHtml(from)} to ${escapeHtml(to)}</span>
+        <span class="text-slate-300 font-medium">${escapeHtml(from)} to ${escapeHtml(to)} by Road</span>
       </nav>
 
       <!-- Hero Header -->
@@ -256,10 +256,10 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
         </div>
 
         <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
-          ${escapeHtml(from)} to ${escapeHtml(to)} Bus Fare &amp; Schedules (2026)
+          ${escapeHtml(from)} to ${escapeHtml(to)} by Road: Bus Fare &amp; Schedules (2026)
         </h1>
         <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto mb-6 leading-relaxed">
-          Compare verified operator ticket prices, departure times, and motor park boarding points from <strong class="text-white">${escapeHtml(from)}</strong> to <strong class="text-white">${escapeHtml(to)}</strong>.
+          Compare verified operator ticket prices, departure times, and motor park boarding points when travelling from <strong class="text-white">${escapeHtml(from)}</strong> to <strong class="text-white">${escapeHtml(to)}</strong> by road.
         </p>
 
         <!-- 3-Stat Quick Bar -->
@@ -309,9 +309,9 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
 
           <!-- Route Travel Overview -->
           <section class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-3">
-            <h2 class="text-lg font-bold text-white">${escapeHtml(from)} to ${escapeHtml(to)} Road Travel Guide</h2>
+            <h2 class="text-lg font-bold text-white">${escapeHtml(from)} to ${escapeHtml(to)} by Road Travel Guide</h2>
             <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Travelling by road from <strong class="text-white">${escapeHtml(from)}</strong> to <strong class="text-white">${escapeHtml(to)}</strong>? Current verified fares start from
+              Travelling by road from <strong class="text-white">${escapeHtml(from)}</strong> to <strong class="text-white">${escapeHtml(to)}</strong>? Current verified bus fares start from
               <strong class="text-vyra-400">${minFare ? `₦${minFare.toLocaleString()}` : "competitive daily rates"}</strong> across
               <strong class="text-white">${escapeHtml(operators.join(", "))}</strong>.
               ${boardingParks.length ? `Passengers typically board at <strong class="text-white">${escapeHtml(boardingParks.join(", "))}</strong>.` : `Arrive at your chosen operator's terminal at least 45 minutes before departure to secure front-row or middle seats.`}
@@ -326,10 +326,10 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
             <h2 class="text-lg font-bold text-white mb-4">Frequently Asked Questions</h2>
             <div class="space-y-3.5 text-sm">
               <div class="border-b border-slate-800 pb-3.5">
-                <h3 class="text-white font-semibold text-xs sm:text-sm mb-1">How much is transport from ${escapeHtml(from)} to ${escapeHtml(to)} today?</h3>
+                <h3 class="text-white font-semibold text-xs sm:text-sm mb-1">How much is ${escapeHtml(from)} to ${escapeHtml(to)} by road today?</h3>
                 <p class="text-slate-400 text-xs leading-relaxed">
                   ${minFare
-                    ? `Current tracked fares from ${escapeHtml(from)} to ${escapeHtml(to)} start at ₦${minFare.toLocaleString()}${maxFare && maxFare > minFare ? ` and go up to ₦${maxFare.toLocaleString()}` : ""} depending on bus type and operator.`
+                    ? `Current tracked fares from ${escapeHtml(from)} to ${escapeHtml(to)} by road start at ₦${minFare.toLocaleString()}${maxFare && maxFare > minFare ? ` and go up to ₦${maxFare.toLocaleString()}` : ""} depending on bus type and operator.`
                     : `Prices vary by operator and departure park. Join the VIP WhatsApp group for real-time morning counter updates.`}
                 </p>
               </div>
@@ -354,7 +354,7 @@ function buildTripPageHtml({ slug, from, to, routeLabel, trips, allRouteLinks })
             </div>
 
             <h3 class="text-lg font-extrabold text-white leading-snug mb-2">
-              Taking ${escapeHtml(from)} to ${escapeHtml(to)}? Confirm live park prices first.
+              Taking ${escapeHtml(from)} to ${escapeHtml(to)} by road? Confirm live park prices first.
             </h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
               Avoid fake agents and surprise morning price hikes. Ask commuters and verified contacts in our VIP WhatsApp group before heading to the park.
@@ -419,7 +419,6 @@ function updateSitemap(routeEntries) {
   }
 
   let xml = fs.readFileSync(sitemapPath, "utf8");
-  // Remove previously generated /trips/ entries before injecting fresh ones
   xml = xml.replace(/\s*<url>\s*<loc>https:\/\/intercityprices\.com\.ng\/trips\/[^<]+<\/loc>[\s\S]*?<\/url>/g, "");
   xml = xml.replace("</urlset>", `${tripUrlsXml}\n</urlset>`);
   fs.writeFileSync(sitemapPath, xml, "utf8");
@@ -432,14 +431,13 @@ async function main() {
     return;
   }
 
-  // Group trips by normalized route ("Abuja to Makurdi")
   const grouped = new Map();
   for (const trip of trips) {
     const { from, to } = parseRouteCities(trip.route);
     if (!from || !to) continue;
-    const slug = `${slugify(from)}-to-${slugify(to)}`;
+    const slug = `${slugify(from)}-to-${slugify(to)}-by-road`;
     if (!grouped.has(slug)) {
-      grouped.set(slug, { slug, from, to, routeLabel: `${from} to ${to}`, trips: [] });
+      grouped.set(slug, { slug, from, to, trips: [] });
     }
     grouped.get(slug).trips.push(trip);
   }
