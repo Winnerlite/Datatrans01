@@ -11,6 +11,7 @@ on:
       - 'ranking.js'
       - 'crawler.js'
       - 'generate-trip-pages.js'
+      - 'generate-city-pages.js'
   schedule:
     # Runs every 3 hours to sync fresh Supabase trips
     - cron: '0 */3 * * *'
@@ -37,10 +38,13 @@ jobs:
       - name: Generate By-Road SEO Trip Pages
         run: node generate-trip-pages.js
 
+      - name: Generate City Index & Keyword Matrix Pages
+        run: node generate-city-pages.js
+
       - name: Commit updated search index and SEO pages
         run: |
           git config user.name "IntercityPrices Search Bot"
           git config user.email "bot@intercityprices.com.ng"
-          git add search-index.json trips/ sitemap.xml
-          git diff --staged --quiet || git commit -m "chore(seo): update search-index.json, by-road trip pages & sitemap"
+          git add search-index.json trips/ cities/ sitemap.xml llms.txt
+          git diff --staged --quiet || git commit -m "chore(seo): update search-index.json, trip pages, city pages & sitemap"
           git push
