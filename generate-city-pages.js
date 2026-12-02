@@ -634,8 +634,8 @@ function renderIndividualCityPage(city, allCities, ncrData, ngrData) {
 </html>`;
 }
 
-function updateSitemapAndLlms(cities) {
-  const today = new Date().toISOString().split("T")[0];
+function updateSitemapAndLlms(cities, meta) {
+  const lastMod = (meta && meta.lastUpdated) ? meta.lastUpdated : new Date().toISOString().split("T")[0];
   const cityUrls = [
     `${SITE_URL}/cities/`,
     ...RANKING_VIEWS.filter(v => v.file !== "index.html").map(v => `${SITE_URL}/cities/${v.file}`),
@@ -644,7 +644,7 @@ function updateSitemapAndLlms(cities) {
 
   const cityXmlBlock = cityUrls.map(loc => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${lastMod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>`).join("\n");
@@ -663,18 +663,44 @@ function updateSitemapAndLlms(cities) {
     fs.writeFileSync(sitemapPath, xml, "utf8");
   }
 
-  const llmsLines = [
-    "# Intercity Prices Nigeria (2026)",
-    "> Live 2026 Nigerian intercity bus fares, motor park terminals, and the 36-city Nigeria City Rank (NCR) Index.",
-    "",
+  // Preserve existing llms.txt content and only replace the auto-generated city block
+  const llmsPath = path.join(process.cwd(), "llms.txt");
+  const START_MARKER = "<!-- AUTO-GENERATED-CITY-INDEX:START -->";
+  const END_MARKER = "<!-- AUTO-GENERATED-CITY-INDEX:END -->";
+
+  const citySection = [
+    START_MARKER,
     "## Nigeria City Rankings (2026)",
     ...RANKING_VIEWS.map(v => `- [${v.h1}](${SITE_URL}/cities/${v.file === "index.html" ? "" : v.file}): ${v.description}`),
     "",
     "## Individual City Safety, Cost of Living & Transport Guides (36 Cities)",
-    ...cities.map(c => `- [${c.cleanName} Index (2026)](${SITE_URL}/cities/${slugify(c.cleanName)}.html): Rank #${c.rank}, Crime ${c.stats.crimeRate}/100, Women Safety ${c.stats.safeForWomen}, Power ${c.stats.power}/100, Internet ${c.stats.internetSpeed} (${c.stats.dominantProvider}), Commute ${c.stats.commutingPrice}/day.`)
-  ];
-  fs.writeFileSync(path.join(process.cwd(), "llms.txt"), llmsLines.join("\n"), "utf8");
+    ...cities.map(c => `- [${c.cleanName} Index (2026)](${SITE_URL}/cities/${slugify(c.cleanName)}.html): Rank #${c.rank}, Crime ${c.stats.crimeRate}/100, Women Safety ${c.stats.safeForWomen}, Power ${c.stats.power}/100, Internet ${c.stats.internetSpeed} (${c.stats.dominantProvider}), Commute ${c.stats.commutingPrice}/day.`),
+    END_MARKER
+  ].join("\n");
+
+  let existingLlms = "";
+  if (fs.existsSync(llmsPath)) {
+    existingLlms = fs.readFileSync(llmsPath, "utf8");
+    // Strip old auto-generated block if present
+    const markerRegex = new RegExp(`\\s*${START_MARKER}[\\s\\S]*?${END_MARKER}`, "g");
+    existingLlms = existingLlms.replace(markerRegex, "").trim();
+  }
+
+  if (!existingLlms) {
+    existingLlms = [
+      "# Intercity Prices Nigeria (2026)",
+      "> Live 2026 Nigerian intercity bus fares, motor park terminals, operator contacts, and the 36-city Nigeria City Rank (NCR) Index.",
+      "",
+      "## Core Transport Tools & Pages",
+      `- [Intercity Bus Fare Search](${SITE_URL}/): Compare live 2026 interstate bus ticket prices across 43+ Nigerian transport companies.`,
+      `- [Intercity Prices VIP WhatsApp Group](${SITE_URL}/intercitypricesvip.html): Instant access to verified park contacts, terminal-to-terminal prices, and live road alerts (₦1,000 one-time).`,
+      `- [Transport Operators Directory](${SITE_URL}/cities.html): Browse terminal addresses, phone numbers, and routes by state.`
+    ].join("\n");
+  }
+
+  fs.writeFileSync(llmsPath, `${existingLlms}\n\n${citySection}\n`, "utf8");
 }
+
 
 async function main() {
   const [ncrRes, ngrRes] = await Promise.all([fetch(NCR_URL), fetch(NGR_URL)]);
@@ -702,7 +728,7 @@ async function main() {
   }
 
   // 3. Update sitemap.xml and llms.txt
-  updateSitemapAndLlms(cities);
+  updateSitemapAndLlms(cities, ncrData.meta);
   console.log(`Generated ${RANKING_VIEWS.length} ranking pages + ${cities.length} city index pages in /cities/, and updated sitemap.xml + llms.txt.`);
 }
 
