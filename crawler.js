@@ -349,7 +349,7 @@ async function runCrawler() {
           roadConnectivity: st.roadConnectivity || null,
           commutingPrice: st.commutingPrice || null
         },
-        url: `/location.html?name=${encodeURIComponent(city)}`,
+        url: `/cities/${slugify(city)}.html`,
         keywords: uniqueTokens([
           city,
           c.name,
