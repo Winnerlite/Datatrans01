@@ -173,7 +173,7 @@ async function runCrawler() {
         company: providerRaw,
         priceMin: fare || null,
         openSeats,
-        url: `/booking.html?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&operator=${encodeURIComponent(slugify(providerRaw))}`,
+        url: from && to ? `/trips/${slugify(from)}-to-${slugify(to)}-by-road.html` : `/booking.html`,
         keywords: uniqueTokens([
           from,
           to,
