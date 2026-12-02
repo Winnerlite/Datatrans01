@@ -1,12 +1,16 @@
-name: Build Unified Search Index
+name: Build Unified Search Index & SEO Pages
 
 on:
   push:
     branches: [ main ]
     paths:
       - 'advertisers.json'
+      - 'post.json'
+      - 'ngr.json'
+      - 'NCR.json'
       - 'ranking.js'
       - 'crawler.js'
+      - 'generate-trip-pages.js'
   schedule:
     # Runs every 3 hours to sync fresh Supabase trips
     - cron: '0 */3 * * *'
@@ -30,10 +34,13 @@ jobs:
       - name: Run Search Crawler
         run: node crawler.js
 
-      - name: Commit updated search-index.json
+      - name: Generate By-Road SEO Trip Pages
+        run: node generate-trip-pages.js
+
+      - name: Commit updated search index and SEO pages
         run: |
           git config user.name "IntercityPrices Search Bot"
           git config user.email "bot@intercityprices.com.ng"
-          git add search-index.json
-          git diff --staged --quiet || git commit -m "chore(search): update unified search-index.json"
+          git add search-index.json trips/ sitemap.xml
+          git diff --staged --quiet || git commit -m "chore(seo): update search-index.json, by-road trip pages & sitemap"
           git push
