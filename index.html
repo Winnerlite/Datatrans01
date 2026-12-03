@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <!--g4-->
+  <!--g4 -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSC6DSRM"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+
+
 <!--ahrefs-->
 
    <script src="https://analytics.ahrefs.com/analytics.js" data-key="dgIBoYrOa5EM5UCqnTaaaw" async></script>
@@ -31,10 +33,15 @@
 
 
 
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Intercity Bus Prices in Nigeria (2026) – Compare Fares & Park Terminals</title>
+
+<style>
+  /* Paint dark theme + hide "hidden" elements before Tailwind compiles */
+  html, body { background-color: #020617; color: #cbd5e1; }
+  .hidden { display: none !important; }
+</style>
 
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -75,7 +82,7 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "intercityprices nigderia Search",
+        "name": "intercityprices Nigeria Search",
         "description": "Real-time Nigerian intercity transport data search platform",
         "url": "https://intercityprices.com.ng",
         "applicationCategory": "TravelApplication",
@@ -96,12 +103,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Supabase JS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    
+   
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -187,30 +197,7 @@
             box-shadow: 0 10px 30px -10px rgba(26, 205, 129, 0.1);
         }
 
-        /* Smooth fade-in animation for page load */
-        .page-load-fade {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: pageFadeIn 1.2s ease-out forwards;
-        }
-
-        @keyframes pageFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Stagger animations for different sections */
-        .nav-fade { animation-delay: 0.1s; }
-        .hero-fade { animation-delay: 0.3s; }
-        .search-fade { animation-delay: 0.5s; }
-        .ticker-fade { animation-delay: 0.7s; }
-        .content-fade { animation-delay: 0.9s; }
+        
 
         /* Enhanced mobile responsive design */
         @media (max-width: 768px) {
@@ -948,12 +935,7 @@ body * {
 <!-- Floating WhatsApp CTA with Bubble -->
 <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
 
-    <!-- CTA Bubble -->
-    <div class="relative bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 rounded-lg shadow-lg mb-1 max-w-[200px] text-right">
-        <span>Share travel experiences, Get transport and routes experiences from fellow travellers in NG. VIP Group</span>
-        <!-- Small arrow pointing down to button -->
-        <div class="absolute -bottom-1 right-6 w-2 h-2 bg-slate-800 border-b border-r border-slate-700 transform rotate-45"></div>
-    </div>
+    
 
     <!-- WhatsApp Button -->
     <!-- VIP Button -->
@@ -962,12 +944,18 @@ body * {
     <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
     </svg>
-    <span class="text-sm font-bold">Join VIP Group</span>
+    <span class="text-sm font-bold">Join Group</span>
 </a>
 </div>
 
 
+<!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+   
+   
+    
         // Mobile viewport height fix
         function setViewportHeight() {
             let vh = window.innerHeight * 0.01;
@@ -1761,6 +1749,8 @@ loadHomeBlogPreview();
         function getCookie(n) { const v = document.cookie.match('(^|;) ?' + n + '=([^;]*)(;|$)'); return v ? v[2] : null; }
 
         document.addEventListener('DOMContentLoaded', showCookieBanner);
+        
+        
     </script>
 
 
