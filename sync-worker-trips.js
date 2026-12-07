@@ -3,7 +3,7 @@ const WORKER_API_KEY = process.env.WORKER_API_KEY || "vyra_live_demo_key_12345";
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://squbdamovqaglvakktue.supabase.co";
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_G1NySX2e4weo3SuKS57a-g_4aEjHddj";
 
-// Add more Cloudflare Worker endpoints here anytime
+// Add more Cldfre Woker endpoints here anytime
 const WORKER_ENDPOINTS = [
   "https://intercitypricesbookings.cybercatclientcreator.workers.dev/api/plateauriders",
     "https://intercitypricesbookings.cybercatclientcreator.workers.dev/api/benuelinks",
