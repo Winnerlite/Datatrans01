@@ -1,0 +1,22 @@
+name: Sync Worker Bookings to Supabase
+
+on:
+  schedule:
+    # Runs 3 times daily (WAT = UTC+1): 6:15 AM, 2:15 PM, and 10:15 PM
+    - cron: '15 5,13,21 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync-trips:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch Worker JSON & Upsert to Supabase
+        run: node sync-worker-trips.js
