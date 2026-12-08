@@ -186,19 +186,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://intercityprices.com.ng/trips/ikotun-port-harcourt-to-stadium-road-by-road.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://intercityprices.com.ng/trips/ejigbo-port-harcourt-to-stadium-road-by-road.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://intercityprices.com.ng/trips/ikotun-port-harcourt-to-waterline-by-road.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intercityprices.com.ng/trips/ikotun-port-harcourt-to-stadium-road-by-road.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -217,6 +211,12 @@
   </url>
   <url>
     <loc>https://intercityprices.com.ng/trips/ejigbo-port-harcourt-to-waterline-by-road.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intercityprices.com.ng/trips/ejigbo-port-harcourt-to-stadium-road-by-road.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
