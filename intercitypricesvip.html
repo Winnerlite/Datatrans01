@@ -219,13 +219,13 @@
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight mb-3 px-1">
-                    Nigeria Bus Prices: Terminal-to-Terminal Prices on WhatsApp
+                    Pay Up to 80% Less on Nigeria Bus Fares
                 </h1>
                 <p class="text-base sm:text-xl font-bold text-vyra-400 mb-3.5 px-1">
                     Stop Guessing Your Transport Fares.
                 </p>
                 <p class="text-sm sm:text-lg text-slate-400 mb-6 px-1 leading-relaxed">
-                    Join the <strong class="text-white">Intercityprices VIP WhatsApp Group</strong> and get terminal-to-terminal prices, route advice, and live updates from real travellers before you leave home.
+                    Join the <strong class="text-white">Intercityprices VIP WhatsApp Group</strong> and save 80% on your bus prices,  route advice, and live updates from agents before you leave home.
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
@@ -405,6 +405,40 @@
                     </div>
                 </div>
             </section>
+            
+            <!-- Write a Review -->
+<section id="write-review" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-8">
+    <h2 class="text-base sm:text-lg font-bold text-white">Share Your Experience</h2>
+    <p class="text-xs text-slate-400 mb-4">How has Intercity Prices helped you?</p>
+
+    <form id="reviewForm" class="space-y-3.5" novalidate>
+        <div>
+            <span class="block text-xs font-semibold text-slate-300 mb-1.5">Your rating</span>
+            <div id="starRow" class="flex items-center gap-1" role="radiogroup" aria-label="Rating">
+                <button type="button" data-v="1" aria-label="1 star" class="star text-3xl leading-none text-slate-600">★</button>
+                <button type="button" data-v="2" aria-label="2 stars" class="star text-3xl leading-none text-slate-600">★</button>
+                <button type="button" data-v="3" aria-label="3 stars" class="star text-3xl leading-none text-slate-600">★</button>
+                <button type="button" data-v="4" aria-label="4 stars" class="star text-3xl leading-none text-slate-600">★</button>
+                <button type="button" data-v="5" aria-label="5 stars" class="star text-3xl leading-none text-slate-600">★</button>
+            </div>
+        </div>
+
+        <div>
+            <label for="rvName" class="block text-xs font-semibold text-slate-300 mb-1.5">Your name</label>
+            <input id="rvName" type="text" maxlength="40" placeholder="e.g. John Doe." class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-vyra-500 outline-none px-3.5 py-3 text-sm text-white placeholder-slate-600">
+        </div>
+
+        <div>
+            <label for="rvText" class="block text-xs font-semibold text-slate-300 mb-1.5">How has Intercity Prices helped you?</label>
+            <textarea id="rvText" rows="4" maxlength="500" placeholder="Tell us what you saved, learned or avoided..." class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-vyra-500 outline-none px-3.5 py-3 text-sm text-white placeholder-slate-600"></textarea>
+        </div>
+
+        <input type="text" id="rvWebsite" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
+        <button type="submit" id="rvBtn" class="w-full px-4 py-3.5 bg-green-500 hover:bg-green-400 text-slate-950 font-extrabold rounded-xl transition-all active:scale-95 text-sm disabled:opacity-60">Post Review</button>
+        <p id="rvMsg" class="text-xs text-center min-h-[1rem]" aria-live="polite"></p>
+    </form>
+</section>
 
             <!-- FAQ Section (Matches FAQPage JSON-LD) -->
             <section id="faq" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 sm:p-6">
@@ -567,35 +601,22 @@
     </footer>
 
     <script>
-        (function personalizeVipPage() {
-            const params = new URLSearchParams(window.location.search);
-            const from = decodeURIComponent(params.get('from') || '').trim();
-            const to = decodeURIComponent(params.get('to') || '').trim();
-            const company = decodeURIComponent(params.get('company') || '').trim();
+       (function personalizeVipPage() {
+    const params = new URLSearchParams(window.location.search);
+    const clean = k => (params.get(k) || '').replace(/[<>]/g, '').trim().slice(0, 40);
+    const from = clean('from'), to = clean('to'), company = clean('company');
 
-            const h1 = document.querySelector('h1');
-            let customWhatsAppText = '';
+    const h1 = document.querySelector('h1');
+    if (!h1) return;
 
-            if (from && to && company) {
-                if (h1) h1.textContent = `Taking ${company} from ${from} to ${to}? Get Fares & Park Directions Straight on WhatsApp.`;
-                customWhatsAppText = `Hi, I'm travelling with ${company} from ${from} to ${to} and want to pay the ₦1,000 one-time fee to join the VIP Transport Group. Please send payment details.`;
-            } else if (from && to) {
-                if (h1) h1.textContent = `Travelling from ${from} to ${to}? Get Fares & Park Directions Straight on WhatsApp.`;
-                customWhatsAppText = `Hi, I'm travelling from ${from} to ${to} and want to pay the ₦1,000 one-time fee to join the VIP Transport Group. Please send payment details.`;
-            } else if (company) {
-                if (h1) h1.textContent = `Travelling with ${company}? Get Fares & Park Directions Straight on WhatsApp.`;
-                customWhatsAppText = `Hi, I'm planning a trip with ${company} and want to pay the ₦1,000 one-time fee to join the VIP Transport Group. Please send payment details.`;
-            } else if (from) {
-                if (h1) h1.textContent = `Travelling from ${from}? Get Fares & Park Directions Straight on WhatsApp.`;
-                customWhatsAppText = `Hi, I'm travelling from ${from} and want to pay the ₦1,000 one-time fee to join the VIP Transport Group. Please send payment details.`;
-            }
+    const tail = 'Pay up to 80% less.';
 
-            const supportLink = document.getElementById('vipSupportLink');
-if (supportLink && (from || to || company)) {
-    const routeDesc = [company, from && to ? `${from} to ${to}` : from].filter(Boolean).join(' — ');
-    supportLink.href = `https://wa.me/2349137974960?text=${encodeURIComponent(`Hi, I'm checking ${routeDesc} and have a quick question before joining the VIP Transport Group.`)}`;
-}
-        })();
+    if (from && to && company) h1.textContent = `Taking ${company} from ${from} to ${to}? ${tail}`;
+    else if (from && to)       h1.textContent = `Travelling from ${from} to ${to}? ${tail}`;
+    else if (company)          h1.textContent = `Travelling with ${company}? ${tail}`;
+    else if (from)             h1.textContent = `Travelling from ${from}? ${tail}`;
+    else if (to)               h1.textContent = `Going to ${to}? ${tail}`;
+})();
 
         (async function injectLiveRoutesSchema() {
             try {
@@ -631,6 +652,77 @@ if (supportLink && (from || to || company)) {
                 document.head.appendChild(schema);
             } catch (_) {}
         })();
+        
     </script>
+    
+    
+    
+    <script>
+(function reviewForm(){
+  var CONFIG_URL='https://raw.githubusercontent.com/Winnerlite/TubeVideos/refs/heads/main/Premiumtrailer/Web3emailpay.json';
+  var form=document.getElementById('reviewForm'); if(!form) return;
+  var stars=[].slice.call(document.querySelectorAll('#starRow .star'));
+  var rating=0, msg=document.getElementById('rvMsg'), btn=document.getElementById('rvBtn');
+
+  function paint(n){
+    stars.forEach(function(s){
+      var on=Number(s.dataset.v)<=n;
+      s.classList.toggle('text-amber-400',on);
+      s.classList.toggle('text-slate-600',!on);
+    });
+  }
+  stars.forEach(function(s){
+    s.addEventListener('click',function(){ rating=Number(s.dataset.v); paint(rating); });
+    s.addEventListener('mouseenter',function(){ paint(Number(s.dataset.v)); });
+  });
+  document.getElementById('starRow').addEventListener('mouseleave',function(){ paint(rating); });
+
+  function say(t,ok){
+    msg.textContent=t;
+    msg.className='text-xs text-center min-h-[1rem] '+(ok?'text-vyra-400':'text-red-400');
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(document.getElementById('rvWebsite').value) return;   // bots fill this hidden field
+    var name=document.getElementById('rvName').value.trim();
+    var text=document.getElementById('rvText').value.trim();
+    if(!rating) return say('Please tap a star rating.',false);
+    if(name.length<2) return say('Please enter your name.',false);
+    if(text.length<10) return say('Please tell us a little more (at least 10 characters).',false);
+
+    var last=0; try{ last=Number(localStorage.getItem('rvLast'))||0; }catch(err){}
+    if(Date.now()-last<600000) return say('You already sent a review. Thank you!',false);
+
+    btn.disabled=true; btn.textContent='Posting...';
+
+    fetch(CONFIG_URL+'?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(cfg){
+      var token=cfg && cfg.telegram_bot_token;
+      var chat=cfg && (cfg.telegram_review_chat_id||cfg.telegram_chat_id);
+      if(!token || !chat) throw new Error('config');
+      var tg='New VIP review\n'+'★'.repeat(rating)+'☆'.repeat(5-rating)+' ('+rating+'/5)\nName: '+name+'\n\n'+text+'\n\n'+location.href;
+      return fetch('https://api.telegram.org/bot'+token+'/sendMessage',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({chat_id:chat,text:tg})
+      });
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!(d && d.ok)) throw new Error('fail');
+      try{ localStorage.setItem('rvLast',String(Date.now())); }catch(err){}
+      form.reset(); rating=0; paint(0);
+      btn.textContent='Review sent ✓';
+      say('Review sent — awaiting approval. Thank you!',true);
+    })
+    .catch(function(){
+      btn.disabled=false; btn.textContent='Post Review';
+      say('Could not send. Please try again.',false);
+    });
+  });
+})();
+</script>
 </body>
 </html>
