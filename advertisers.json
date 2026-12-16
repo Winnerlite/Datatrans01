@@ -2,10 +2,10 @@
   {
     "id": "ad-lagos-abuja-01",
     "active": true,
-    "sponsorName": "share2RideGO",
-    "headline": "Travel Cheap with Share2RideGo at 12000 from Lagos to Abuja",
+    "sponsorName": "shareRide2GO",
+    "headline": "Travel Cheap with Share2RideGo at 28000 from Lagos to Abuja",
     "description": "Are you in lagos or abuja looking to travel fast and comfortable and ofcourse slash the price of regular bus fares, meet share2rideGO.",
-    "promoFare": 12000,
+    "promoFare": 28000,
     "targetRoutes": [
       { "from": "Lagos", "to": "Abuja" },
       { "from": "Abuja", "to": "Lagos" }
