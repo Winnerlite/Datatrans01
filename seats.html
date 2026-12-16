@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <!-- AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8811533407841930" crossorigin="anonymous"></script>
+
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSC6DSRM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+
+    <!-- Ahrefs -->
+    <script src="https://analytics.ahrefs.com/analytics.js" data-key="dgIBoYrOa5EM5UCqnTaaaw" async></script>
+    <meta name="mnd-ver" content="zo1cgx4yxpnvm705puyiwa" />
+    <script async src="https://ss.mrmnd.com/native.js"></script>
+    <script async src="https://ss.mrmnd.com/static/dad33d82-e17c-4d03-8479-71468d9c36c6.js"></script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "wd1uwi6qao");
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Select Your Seats | ShareRide2Go x IntercityPrices</title>
+    <meta name="description" content="Select your preferred seats for your Lagos to Abuja trip with ShareRide2Go.">
+
+    <meta name="theme-color" content="#1acd81">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="shortcut icon" href="/favicon-192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+            tailwind.config = {
+                    darkMode: 'class',
+                    theme: {
+                            extend: {
+                                    fontFamily: {
+                                            sans: ['Inter', 'sans-serif'],
+                                            mono: ['JetBrains Mono', 'monospace'],
+                                    },
+                                    colors: {
+                                            vyra: {
+                                                    50: '#effef7', 100: '#dafeef', 200: '#b8fadd', 300: '#81f4c3',
+                                                    400: '#43e5a0', 500: '#1acd81', 600: '#0fa968', 700: '#108756',
+                                                    800: '#126b47', 900: '#11583d', 950: '#063122',
+                                            },
+                                            slate: {
+                                                    850: '#151f2e', 900: '#0f172a', 950: '#020617',
+                                            }
+                                    },
+                                    animation: {
+                                            'fade-in': 'fadeIn 0.5s ease-out',
+                                            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                                    },
+                                    keyframes: {
+                                            fadeIn: {
+                                                    '0%': { opacity: '0', transform: 'translateY(10px)' },
+                                                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                                            }
+                                    }
+                            }
+                    }
+            }
+    </script>
+
+    <style>
+            html, body { background-color: #020617; color: #cbd5e1; max-width: 100vw; overflow-x: hidden; position: relative; }
+            * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+            ::-webkit-scrollbar { width: 8px; }
+            ::-webkit-scrollbar-track { background: #0f172a; }
+            ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+            .glass-nav {
+                    background: rgba(15, 23, 42, 0.8);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                    border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .seat {
+                    transition: all 0.2s ease;
+            }
+            .seat:active {
+                    transform: scale(0.95);
+            }
+
+            /* Custom Seat Shape with Headrest */
+            .seat-shape {
+                    border-radius: 8px 8px 12px 12px;
+                    position: relative;
+            }
+            .seat-shape::before {
+                    content: '';
+                    position: absolute;
+                    top: -6px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 60%;
+                    height: 6px;
+                    background: inherit;
+                    border-radius: 4px 4px 0 0;
+                    border: inherit;
+                    border-bottom: none;
+            }
+
+            @media (max-width: 768px) {
+                    body, main, section, footer { max-width: 100vw; overflow-x: hidden; }
+                    h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+            }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-vyra-500 selection:text-white flex flex-col min-h-screen pb-32">
+
+        <!-- Navigation -->
+        <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between h-16 items-center">
+                                <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='/'">
+                                        <img src="https://i.ibb.co/ycsBvPZW/VyraLogo.png" alt="Vyra Logo" class="h-8 w-auto brightness-110">
+                                        <span class="font-bold text-white text-xl tracking-tight">Intercity<span class="text-vyra-500">Prices</span></span>
+                                </div>
+                                <a href="YOUR_PARTNER_LINK" class="px-4 py-2 bg-vyra-600 hover:bg-vyra-500 text-white text-sm font-semibold rounded-full transition-all shadow-lg shadow-vyra-900/20">
+                                        Download App
+                                </a>
+                        </div>
+                </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-grow pt-24 px-4 relative">
+                <!-- Background Effects -->
+                <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[300px] md:w-[500px] h-[400px] bg-vyra-500/10 blur-[100px] rounded-full -z-10 pointer-events-none"></div>
+
+                <div class="max-w-2xl mx-auto">
+                        <!-- Header -->
+                        <div class="text-center mb-8 animate-fade-in">
+                                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                                        Let's begin by selecting your preferred seat
+                                </h1>
+                                <p class="text-slate-400 text-sm">Lagos to Abuja • ShareRide2Go • ₦28,000 per seat</p>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="flex justify-center gap-6 mb-8 text-xs font-medium animate-fade-in" style="animation-delay: 0.1s;">
+                                <div class="flex items-center gap-2">
+                                        <div class="w-4 h-4 rounded bg-slate-800 border border-slate-700"></div>
+                                        <span class="text-slate-400">Available</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                        <div class="w-4 h-4 rounded bg-vyra-600 border border-vyra-500 shadow-sm shadow-vyra-500/30"></div>
+                                        <span class="text-vyra-400">Selected</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                        <div class="w-4 h-4 rounded bg-slate-900 border border-slate-800 opacity-50"></div>
+                                        <span class="text-slate-500">Unavailable</span>
+                                </div>
+                        </div>
+
+                        <!-- Bus Layout Container -->
+                        <div class="bg-slate-900/50 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-2xl animate-fade-in" style="animation-delay: 0.2s;">
+
+                                <!-- Driver Area -->
+                                <div class="flex justify-end mb-8 pr-2">
+                                        <div class="flex flex-col items-center gap-2">
+                                                <span class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Driver</span>
+                                                <div class="w-12 h-12 rounded-full bg-slate-800 border-2 border-slate-700 flex items-center justify-center text-slate-400">
+                                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                                <circle cx="12" cy="12" r="3" stroke-width="2"></circle>
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 0110 10M12 2a10 10 0 00-10 10"></path>
+                                                        </svg>
+                                                </div>
+                                        </div>
+                                </div>
+
+                                <!-- Seats Grid (2 columns, 5 rows = 10 seats) -->
+                                <div class="grid grid-cols-2 gap-x-12 gap-y-4 max-w-[280px] mx-auto">
+                                        <!-- Row 1 -->
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="1" data-unavailable="false" onclick="toggleSeat(1, false)">1</button>
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="2" data-unavailable="false" onclick="toggleSeat(2, false)">2</button>
+
+                                        <!-- Row 2 -->
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="3" data-unavailable="false" onclick="toggleSeat(3, false)">3</button>
+                                        <button class="seat seat-shape h-14 bg-slate-900 border border-slate-800 text-slate-600 font-mono font-bold text-lg cursor-not-allowed opacity-50 flex items-center justify-center relative" data-id="4" data-unavailable="true" onclick="toggleSeat(4, true)">
+                                                4
+                                                <svg class="absolute w-6 h-6 text-red-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        </button>
+
+                                        <!-- Row 3 -->
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="5" data-unavailable="false" onclick="toggleSeat(5, false)">5</button>
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="6" data-unavailable="false" onclick="toggleSeat(6, false)">6</button>
+
+                                        <!-- Row 4 -->
+                                        <button class="seat seat-shape h-14 bg-slate-900 border border-slate-800 text-slate-600 font-mono font-bold text-lg cursor-not-allowed opacity-50 flex items-center justify-center relative" data-id="7" data-unavailable="true" onclick="toggleSeat(7, true)">
+                                                7
+                                                <svg class="absolute w-6 h-6 text-red-500/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                        </button>
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="8" data-unavailable="false" onclick="toggleSeat(8, false)">8</button>
+
+                                        <!-- Row 5 -->
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="9" data-unavailable="false" onclick="toggleSeat(9, false)">9</button>
+                                        <button class="seat seat-shape h-14 bg-slate-800 border border-slate-700 text-slate-300 font-mono font-bold text-lg hover:border-vyra-500 hover:bg-slate-700 flex items-center justify-center" data-id="10" data-unavailable="false" onclick="toggleSeat(10, false)">10</button>
+                                </div>
+
+                                <!-- Aisle Marker (Visual only) -->
+                                <div class="text-center mt-6">
+                                        <span class="text-[10px] uppercase tracking-widest text-slate-600 font-bold border-t border-slate-800 pt-4 inline-block w-32">Aisle</span>
+                                </div>
+                        </div>
+                </div>
+        </main>
+
+        <!-- Sticky Bottom Summary Bar -->
+        <div class="fixed bottom-0 left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 p-4 sm:p-6 z-40 transition-all duration-300">
+                <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+
+                        <!-- Selection Info -->
+                        <div class="text-center sm:text-left w-full sm:w-auto">
+                                <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Selected Seats</p>
+                                <p id="selectedSeatsText" class="text-white font-mono font-bold text-lg">No seats selected</p>
+                        </div>
+
+                        <!-- Price & Action -->
+                        <div class="flex items-center gap-4 w-full sm:w-auto">
+                                <div class="text-right">
+                                        <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mb-1">Total Price</p>
+                                        <p id="totalPrice" class="text-2xl font-black text-vyra-400 font-mono">₦0</p>
+                                </div>
+
+                                <button id="continueBtn" onclick="handleContinue()" class="flex-1 sm:flex-none px-8 py-3.5 bg-slate-800 text-slate-500 font-bold rounded-xl transition-all duration-300 cursor-not-allowed opacity-50 border border-slate-700" disabled>
+                                        Continue
+                                </button>
+                        </div>
+                </div>
+        </div>
+
+        <!-- JavaScript Logic -->
+        <script>
+                const basePrice = 28000;
+                const maxSeats = 2;
+                let selectedSeats = [];
+
+                function toggleSeat(seatId, isUnavailable) {
+                        if (isUnavailable) return;
+
+                        const index = selectedSeats.indexOf(seatId);
+
+                        if (index > -1) {
+                                // Deselect
+                                selectedSeats.splice(index, 1);
+                        } else {
+                                // Select
+                                if (selectedSeats.length >= maxSeats) {
+                                        // Optional: Show a subtle toast or alert
+                                        const btn = document.getElementById('continueBtn');
+                                        btn.classList.add('animate-pulse');
+                                        setTimeout(() => btn.classList.remove('animate-pulse'), 500);
+                                        return;
+                                }
+                                selectedSeats.push(seatId);
+                        }
+
+                        updateUI();
+                }
+
+                function updateUI() {
+                        // 1. Update Seat Visuals
+                        document.querySelectorAll('.seat').forEach(seat => {
+                                const id = parseInt(seat.dataset.id);
+                                const isUnavailable = seat.dataset.unavailable === 'true';
+
+                                // Reset classes
+                                seat.className = 'seat seat-shape h-14 font-mono font-bold text-lg flex items-center justify-center transition-all duration-200';
+
+                                if (isUnavailable) {
+                                        seat.classList.add('bg-slate-900', 'border', 'border-slate-800', 'text-slate-600', 'cursor-not-allowed', 'opacity-50', 'relative');
+                                        // Keep the X icon if it was there (handled by innerHTML in static HTML, but we ensure it stays)
+                                } else if (selectedSeats.includes(id)) {
+                                        seat.classList.add('bg-vyra-600', 'border', 'border-vyra-500', 'text-white', 'shadow-lg', 'shadow-vyra-500/30', 'cursor-pointer', 'hover:bg-vyra-500');
+                                } else {
+                                        seat.classList.add('bg-slate-800', 'border', 'border-slate-700', 'text-slate-300', 'cursor-pointer', 'hover:border-vyra-500', 'hover:bg-slate-700');
+                                }
+                        });
+
+                        // 2. Update Summary Text
+                        const count = selectedSeats.length;
+                        const total = count * basePrice;
+                        const seatsText = document.getElementById('selectedSeatsText');
+                        const priceText = document.getElementById('totalPrice');
+                        const continueBtn = document.getElementById('continueBtn');
+
+                        if (count > 0) {
+                                seatsText.textContent = `Seat${count > 1 ? 's' : ''}: ${selectedSeats.join(', ')}`;
+                                priceText.textContent = `₦${total.toLocaleString()}`;
+
+                                // Enable button
+                                continueBtn.disabled = false;
+                                continueBtn.classList.remove('bg-slate-800', 'text-slate-500', 'cursor-not-allowed', 'opacity-50', 'border-slate-700');
+                                continueBtn.classList.add('bg-vyra-600', 'hover:bg-vyra-500', 'text-white', 'shadow-lg', 'shadow-vyra-900/40', 'border-transparent', 'transform', 'hover:-translate-y-0.5');
+                        } else {
+                                seatsText.textContent = 'No seats selected';
+                                priceText.textContent = '₦0';
+
+                                // Disable button
+                                continueBtn.disabled = true;
+                                continueBtn.classList.add('bg-slate-800', 'text-slate-500', 'cursor-not-allowed', 'opacity-50', 'border-slate-700');
+                                continueBtn.classList.remove('bg-vyra-600', 'hover:bg-vyra-500', 'text-white', 'shadow-lg', 'shadow-vyra-900/40', 'border-transparent', 'transform', 'hover:-translate-y-0.5');
+                        }
+                }
+
+                function handleContinue() {
+                        if (selectedSeats.length === 0) return;
+
+                        // Simulate continuation (replace with your actual partner link logic)
+                        const seatParams = selectedSeats.join(',');
+                        const totalPrice = selectedSeats.length * basePrice;
+
+                        // Example: Redirect to partner link with query params
+                        // window.location.href = `YOUR_PARTNER_LINK?seats=${seatParams}&price=${totalPrice}`;
+
+                        alert(`Proceeding to checkout!\nSeats: ${selectedSeats.join(', ')}\nTotal: ₦${totalPrice.toLocaleString()}`);
+                }
+
+                // Initialize
+                updateUI();
+        </script>
+
+</body>
+</html>
