@@ -134,13 +134,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://intercityprices.com.ng/trips/jos-to-biu-by-road.html</loc>
+    <loc>https://intercityprices.com.ng/trips/jos-to-damaturu-by-road.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://intercityprices.com.ng/trips/jos-to-damaturu-by-road.html</loc>
+    <loc>https://intercityprices.com.ng/trips/jos-to-biu-by-road.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -183,12 +183,6 @@
   </url>
   <url>
     <loc>https://intercityprices.com.ng/trips/port-harcourt-to-stadium-road-ijesha-by-road.html</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://intercityprices.com.ng/trips/ikotun-port-harcourt-to-waterline-by-road.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
