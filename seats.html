@@ -84,13 +84,6 @@
             ::-webkit-scrollbar-track { background: #0f172a; }
             ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
 
-            .glass-nav {
-                    background: rgba(15, 23, 42, 0.8);
-                    backdrop-filter: blur(12px);
-                    -webkit-backdrop-filter: blur(12px);
-                    border-bottom: 1px solid rgba(255,255,255,0.05);
-            }
-
             .seat {
                     transition: all 0.2s ease;
             }
@@ -125,23 +118,8 @@
 </head>
 <body class="bg-slate-950 text-slate-300 font-sans antialiased selection:bg-vyra-500 selection:text-white flex flex-col min-h-screen pb-32">
 
-        <!-- Navigation -->
-        <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="flex justify-between h-16 items-center">
-                                <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.href='/'">
-                                        <img src="https://i.ibb.co/ycsBvPZW/VyraLogo.png" alt="Vyra Logo" class="h-8 w-auto brightness-110">
-                                        <span class="font-bold text-white text-xl tracking-tight">Intercity<span class="text-vyra-500">Prices</span></span>
-                                </div>
-                                <a href="YOUR_PARTNER_LINK" class="px-4 py-2 bg-vyra-600 hover:bg-vyra-500 text-white text-sm font-semibold rounded-full transition-all shadow-lg shadow-vyra-900/20">
-                                        Download App
-                                </a>
-                        </div>
-                </div>
-        </nav>
-
         <!-- Main Content -->
-        <main class="flex-grow pt-24 px-4 relative">
+        <main class="flex-grow pt-10 px-4 relative">
                 <!-- Background Effects -->
                 <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[300px] md:w-[500px] h-[400px] bg-vyra-500/10 blur-[100px] rounded-full -z-10 pointer-events-none"></div>
 
@@ -323,17 +301,14 @@
                 }
 
                 function handleContinue() {
-                        if (selectedSeats.length === 0) return;
+        if (selectedSeats.length === 0) return;
 
-                        // Simulate continuation (replace with your actual partner link logic)
-                        const seatParams = selectedSeats.join(',');
-                        const totalPrice = selectedSeats.length * basePrice;
+        const seatParams = selectedSeats.join(',');
+        const totalPrice = selectedSeats.length * basePrice;
 
-                        // Example: Redirect to partner link with query params
-                        // window.location.href = `YOUR_PARTNER_LINK?seats=${seatParams}&price=${totalPrice}`;
+        window.location.href = `partner.html?seats=${encodeURIComponent(seatParams)}&price=${totalPrice}`;
+}
 
-                        alert(`Proceeding to checkout!\nSeats: ${selectedSeats.join(', ')}\nTotal: ₦${totalPrice.toLocaleString()}`);
-                }
 
                 // Initialize
                 updateUI();
