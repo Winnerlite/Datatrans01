@@ -2,9 +2,9 @@
   {
     "id": "ad-lagos-abuja-01",
     "active": true,
-    "sponsorName": "shareRide2GO",
-    "headline": "Travel Cheap with ShareRide2Go at 28000 from Lagos to Abuja",
-    "description": "Are you in lagos or abuja looking to travel fast and comfortable and ofcourse slash the price of regular bus fares, meet share2rideGO.",
+    "sponsorName": "ShareRide2Go",
+    "headline": "Travel Cheap with ShareRide2Go at ₦28,000 from Lagos to Abuja",
+    "description": "Are you in Lagos or Abuja looking to travel fast and comfortably and of course slash the price of regular bus fares? Meet ShareRide2Go.",
     "promoFare": 28000,
     "targetRoutes": [
       { "from": "Lagos", "to": "Abuja" },
@@ -12,8 +12,7 @@
     ],
     "targetCities": ["Lagos", "Abuja"],
     "ctaLabel": "Get Started",
-    "ctaUrl": "https://wa.me/2349137974960?text=Hello%20ShareRide2GO%20Transport%2C%20I%20saw%20your%20Lagos-Abuja%20listing%20on%20IntercityPrices
-",
+    "ctaUrl": "https://wa.me/2349137974960?text=Hello%20ShareRide2GO%20Transport%2C%20I%20saw%20your%20Lagos-Abuja%20listing%20on%20IntercityPrices",
     "badge": "Sponsored • Verified Operator",
     "priority": 100,
     "expiresAt": "2026-12-31"
