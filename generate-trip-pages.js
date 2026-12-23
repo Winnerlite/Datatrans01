@@ -170,6 +170,10 @@ function buildTripPageHtml({ slug, from, to, trips, allRouteLinks }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
+
+<script>(function(s){s.dataset.zone='12434927',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSC6DSRM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
